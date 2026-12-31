@@ -1,3 +1,5 @@
 # Leaks the leak sanitizer finds in the libraries the tests use, which are
-# not Sancar's: what fontconfig keeps of its configuration.
+# not Sancar's: what fontconfig keeps of its configuration, and the theme that
+# Qt takes in a sandbox outside of KDE, as on GitHub.
 leak:libfontconfig.so
+leak:libqxdgdesktopportal.so
