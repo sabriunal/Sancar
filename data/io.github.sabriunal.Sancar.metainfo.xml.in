@@ -88,6 +88,18 @@
   </supports>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.5.0" date="2026-12-31" type="stable">
+      <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
+      <description translate="no">
+        <ul>
+          <li>Sancar has one application, made with Qt and Kirigami, in place of the two up to now</li>
+          <li>A window with the settings, where the language can be chosen</li>
+          <li>28 colour themes for the window, such as Dracula, Nord and Solarized</li>
+          <li>The style is chosen at the top of the main menu, which has a button of its own</li>
+          <li>The Flatpak repository has a new address: install Sancar again from its homepage to get updates</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.3.2" date="2026-12-22" type="stable">
       <url type="details">https://github.com/sabriunal/Sancar/blob/master/NEWS</url>
       <description translate="no">

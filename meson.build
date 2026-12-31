@@ -1,5 +1,5 @@
 project('sancar', ['c', 'cpp'],
-  version: '1.3.2',
+  version: '1.5.0',
   meson_version: '>= 1.1',
   license: 'GPL-2.0-or-later',
 )
