@@ -38,6 +38,8 @@ jobs:
     name: Flatpak
     runs-on: ubuntu-latest
     container:
+      # as in ci.yml: there is no image for KDE 6.12 yet, and the SDK is
+      # installed below
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
       # as in ci.yml: the runtimes are copied into a volume, not updated in
@@ -53,7 +55,7 @@ jobs:
         run: |
           flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install -y --noninteractive flathub \
-            org.kde.Sdk//6.11 org.kde.Platform//6.11
+            org.kde.Sdk//6.12 org.kde.Platform//6.12
           # the bus of the builds needs an ID of the machine, which the
           # container has none of
           [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id

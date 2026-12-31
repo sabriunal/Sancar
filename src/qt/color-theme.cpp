@@ -26,6 +26,7 @@
 #include <QDir>
 #include <QPalette>
 #include <QStandardPaths>
+#include <kconfig_version.h>
 
 #include <memory>
 
@@ -199,7 +200,11 @@ static bool writeScheme (const ColorTheme &theme, const QString &path)
   general.writeEntry ("ColorScheme", QStringLiteral ("Sancar") + QLatin1String (theme.id));
   general.writeEntry ("Name", QString::fromUtf8 (theme.name));
 
+#if KCONFIG_VERSION >= QT_VERSION_CHECK (6, 33, 0)
+  return scheme->syncNow ();
+#else
   return scheme->sync ();
+#endif
 }
 
 /* the file of the colour scheme of a theme, empty if there is none */

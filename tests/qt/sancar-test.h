@@ -55,6 +55,10 @@ public:
 
   ~TestWindow ()
   {
+    /* what the last step of a test let go, as the atoms of a game that
+     * ended, is deleted by the event loop, which does not run again: with
+     * Qt 6.12 it would keep the types of the QML too */
+    QCoreApplication::sendPostedEvents (nullptr, QEvent::DeferredDelete);
     delete engine;
     delete game;
   }

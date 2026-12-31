@@ -20,7 +20,7 @@ libadwaita. That one was removed when GNOME Atomix itself chose GTK 4.
 
 - Application ID: `io.github.sabriunal.Sancar`
 - Flatpak manifest: `io.github.sabriunal.Sancar.yaml`
-- SDK: `org.kde.Sdk//6.11`
+- SDK: `org.kde.Sdk//6.12`
 - Branch: `master`
 - License: GPL-2.0-or-later
 
@@ -47,7 +47,7 @@ flatpak run io.github.sabriunal.Sancar
 With Meson, in the KDE SDK:
 
 ```
-flatpak run --devel --filesystem="$PWD" --command=sh org.kde.Sdk//6.11
+flatpak run --devel --filesystem="$PWD" --command=sh org.kde.Sdk//6.12
 meson setup _build
 meson compile -C _build
 meson test -C _build
@@ -55,9 +55,17 @@ meson test -C _build
 
 It needs GLib ≥ 2.80, Qt ≥ 6.10 (Core, Gui, Widgets, Qml, Quick,
 QuickControls2 and Svg, and Test for its tests), and from KDE Frameworks
-KI18n, KConfig, KCoreAddons and KColorScheme ≥ 6.19; Kirigami and Kirigami Addons
-are needed to run it. It is drawn with the style of the KDE desktop
-(`org.kde.desktop`), unless `QT_QUICK_CONTROLS_STYLE` chooses another.
+KI18n, KConfig, KCoreAddons and KColorScheme ≥ 6.19; Kirigami and
+Kirigami Addons are needed to run it. It is drawn with the style of the
+KDE desktop (`org.kde.desktop`), unless `QT_QUICK_CONTROLS_STYLE` chooses
+another.
+
+The SDK has no `appstreamcli` since 6.12, so Meson leaves the test of the
+metainfo out there; `tools/dev.sh build` and GitHub validate it with that
+of flatpak-builder. The version of the SDK is in the manifest,
+`tools/dev.sh`, `tools/screenshots.sh`, the workflows and this file; after
+a change of it, the build folders are set up again with
+`meson setup --wipe`.
 
 With `-Db_sanitize=address,undefined -Db_lundef=false` on `meson setup`,
 the tests run with the address and undefined behaviour sanitizers, as a

@@ -26,7 +26,7 @@
 
 set -e
 
-KDE_SDK=org.kde.Sdk//6.11
+KDE_SDK=org.kde.Sdk//6.12
 
 top=$(cd "$(dirname "$0")/.." && pwd)
 cd "$top"
@@ -59,6 +59,9 @@ flatpak_build ()
 case "$1" in
   build)
     in_sdk "$(setup _build) && meson compile -C _build && meson test -C _build --print-errorlogs"
+    # the SDK has no appstreamcli since 6.12, flatpak-builder has one
+    flatpak run --filesystem="$top":ro --command=appstreamcli org.flatpak.Builder \
+      validate --no-net --explain "$top/_build/data/io.github.sabriunal.Sancar.metainfo.xml"
     ;;
   web)
     tools/build-web.py

@@ -20,7 +20,7 @@
 
 set -e
 
-KDE_SDK=org.kde.Sdk//6.11
+KDE_SDK=org.kde.Sdk//6.12
 
 # NAME SIZE STYLE HIGH-CONTRAST
 SHOTS="desktop-light 1000x700 light false
