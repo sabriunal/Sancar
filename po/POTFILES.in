@@ -31,5 +31,4 @@ src/qt/qml/SettingsPage.qml
 src/qt/qml/ShortcutsDialog.qml
 src/qt/qml/StatsCard.qml
 src/qt/qml/StartCard.qml
-src/qt/qml/ThemeAction.qml
 src/web/game.js

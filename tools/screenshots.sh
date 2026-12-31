@@ -47,7 +47,7 @@ take_shot ()
 {
   name=$1 size=$2 style=$3 high_contrast=$4
   out="$top/data/screenshots/$name.png"
-  steps="size:$size;wait:600;set:style=$style;set:highContrast=$high_contrast;wait:500;practice:$LEVEL;wait:900;key:Right;wait:200;key:Left;wait:8000;quit"
+  steps="size:$size;wait:600;set:themes.mode=$style;set:highContrast=$high_contrast;wait:500;practice:$LEVEL;wait:900;key:Right;wait:200;key:Left;wait:8000;quit"
 
   # The application runs in the SDK, without the document portal: that
   # of this session of D-Bus would take the place of the one of the

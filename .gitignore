@@ -6,3 +6,4 @@ repo/
 po/sancar.pot
 _site/
 _web/
+/subprojects/.wraplock

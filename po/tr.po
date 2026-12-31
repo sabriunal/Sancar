@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-31 11:38+0300\n"
+"POT-Creation-Date: 2026-12-31 12:03+0300\n"
 "PO-Revision-Date: 2026-12-17 23:45+0300\n"
 "Last-Translator: Sabri Ünal\n"
 "Language-Team: Turkish\n"
@@ -21,8 +21,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: data/io.github.sabriunal.Sancar.desktop.in:2 src/qt/main.cpp:72
-#: src/qt/qml/GamePage.qml:28 src/qt/qml/Main.qml:15
+#: data/io.github.sabriunal.Sancar.desktop.in:2
+#: data/io.github.sabriunal.Sancar.metainfo.xml.in:7 src/qt/main.cpp:72
+#: src/qt/qml/GamePage.qml:29 src/qt/qml/Main.qml:15
 msgid "Sancar"
 msgstr "Sancar"
 
@@ -257,7 +258,7 @@ msgstr[0] "%s %s içinde oluşturuldu: %u puan kazanıldı"
 msgid "%s. A new best time!"
 msgstr "%s. Yeni en iyi süre!"
 
-#: src/qt/language.cpp:57 src/qt/qml/ThemeAction.qml:31
+#: src/qt/language.cpp:57
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
@@ -335,24 +336,24 @@ msgstr "Görseller"
 msgid "Port to Qt and Kirigami"
 msgstr "Qt ve Kirigami'ye taşıma"
 
-#: src/qt/sancar-game.cpp:650 src/qt/sancar-game.cpp:1217
+#: src/qt/sancar-game.cpp:601 src/qt/sancar-game.cpp:1168
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] "Son oyun %u puanla bitti."
 
-#: src/qt/sancar-game.cpp:658
+#: src/qt/sancar-game.cpp:609
 msgid "Start a new game, or choose a level to practice."
 msgstr "Yeni bir oyun başlatın ya da alıştırma yapmak için bir seviye seçin."
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/qt/sancar-game.cpp:679
+#: src/qt/sancar-game.cpp:630
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] "%u / %u seviye bitirildi."
 
-#: src/qt/sancar-game.cpp:683
+#: src/qt/sancar-game.cpp:634
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
@@ -360,102 +361,102 @@ msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
 "oyun biter ve skoru saklanır."
 
-#: src/qt/sancar-game.cpp:687
+#: src/qt/sancar-game.cpp:638
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
-#: src/qt/sancar-game.cpp:1191
+#: src/qt/sancar-game.cpp:1142
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
 
-#: src/qt/sancar-game.cpp:1193
+#: src/qt/sancar-game.cpp:1144
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Sancar'ın bütün seviyelerini bitirdiniz."
 
-#: src/qt/sancar-game.cpp:1236
+#: src/qt/sancar-game.cpp:1187
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviyeden puan kazanılmaz"
 
-#: src/qt/qml/GamePage.qml:46 src/qt/qml/StatsCard.qml:19 src/web/game.js:682
+#: src/qt/qml/GamePage.qml:47 src/qt/qml/StatsCard.qml:19 src/web/game.js:682
 msgid "Statistics"
 msgstr "İstatistikler"
 
-#: src/qt/qml/GamePage.qml:58 src/qt/qml/GamePage.qml:372
+#: src/qt/qml/GamePage.qml:59 src/qt/qml/GamePage.qml:375
 #: src/qt/qml/StartCard.qml:67
 msgid "Continue"
 msgstr "Sürdür"
 
-#: src/qt/qml/GamePage.qml:58
+#: src/qt/qml/GamePage.qml:59
 msgid "Pause"
 msgstr "Duraklat"
 
-#: src/qt/qml/GamePage.qml:59 src/web/game.js:683
+#: src/qt/qml/GamePage.qml:60 src/web/game.js:683
 msgid "Pause/Continue Game"
 msgstr "Oyunu Duraklat/Sürdür"
 
-#: src/qt/qml/GamePage.qml:67
+#: src/qt/qml/GamePage.qml:68
 msgid "Undo"
 msgstr "Geri Al"
 
-#: src/qt/qml/GamePage.qml:68 src/web/game.js:682
+#: src/qt/qml/GamePage.qml:69 src/web/game.js:682
 msgid "Undo Move"
 msgstr "Hamleyi Geri Al"
 
-#: src/qt/qml/GamePage.qml:76
+#: src/qt/qml/GamePage.qml:77
 msgid "Redo"
 msgstr "Yinele"
 
-#: src/qt/qml/GamePage.qml:77 src/web/game.js:682
+#: src/qt/qml/GamePage.qml:78 src/web/game.js:682
 msgid "Redo Move"
 msgstr "Hamleyi Yinele"
 
-#: src/qt/qml/GamePage.qml:88
+#: src/qt/qml/GamePage.qml:89
 msgid "Menu"
 msgstr "Menü"
 
-#: src/qt/qml/GamePage.qml:89 src/web/game.js:684
+#: src/qt/qml/GamePage.qml:90 src/web/game.js:684
 msgid "Main Menu"
 msgstr "Ana Menü"
 
-#: src/qt/qml/GamePage.qml:100 src/qt/qml/StartCard.qml:75
+#: src/qt/qml/GamePage.qml:103 src/qt/qml/StartCard.qml:75
 msgid "New Game"
 msgstr "Yeni Oyun"
 
-#: src/qt/qml/GamePage.qml:109
+#: src/qt/qml/GamePage.qml:112
 msgid "End Game"
 msgstr "Oyunu Bitir"
 
-#: src/qt/qml/GamePage.qml:117 src/web/game.js:683
+#: src/qt/qml/GamePage.qml:120 src/web/game.js:683
 msgid "Select Level…"
 msgstr "Seviye Seç…"
 
-#: src/qt/qml/GamePage.qml:123 src/web/game.js:682
+#: src/qt/qml/GamePage.qml:126 src/web/game.js:682
 msgid "Reset Level"
 msgstr "Seviyeyi Baştan Başlat"
 
-#: src/qt/qml/GamePage.qml:129 src/qt/qml/Main.qml:124
+#: src/qt/qml/GamePage.qml:132 src/qt/qml/Main.qml:124
 msgid "_Scores"
 msgstr "_Skorlar"
 
-#: src/qt/qml/GamePage.qml:136
+#: src/qt/qml/GamePage.qml:139
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: src/qt/qml/GamePage.qml:148 src/qt/qml/SettingsPage.qml:18
+#: src/qt/qml/GamePage.qml:151 src/qt/qml/SettingsPage.qml:19
 #: src/qt/qml/ShortcutsDialog.qml:46
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/qt/qml/GamePage.qml:153 src/qt/qml/ShortcutsDialog.qml:15
+#: src/qt/qml/GamePage.qml:156 src/qt/qml/ShortcutsDialog.qml:15
 msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
-#: src/qt/qml/GamePage.qml:160
+#: src/qt/qml/GamePage.qml:163
 msgid "About Sancar"
 msgstr "Sancar Hakkında"
 
-#: src/qt/qml/GamePage.qml:370
+#: src/qt/qml/GamePage.qml:373
 msgid "Paused"
 msgstr "Duraklatıldı"
 
@@ -503,11 +504,11 @@ msgstr "Oyuncu"
 msgid "Score"
 msgstr "Skor"
 
-#: src/qt/qml/SettingsPage.qml:25
+#: src/qt/qml/SettingsPage.qml:26
 msgid "Reset Settings"
 msgstr "Ayarları Sıfırla"
 
-#: src/qt/qml/SettingsPage.qml:26
+#: src/qt/qml/SettingsPage.qml:27
 msgid ""
 "Do you want to set all settings back to how they were at first, including "
 "the style and the language? The scores, the saved game and the finished "
@@ -516,31 +517,23 @@ msgstr ""
 "Görünüm ve dil dahil tüm ayarlar ilk hâline döndürülsün mü? Skorlar, kayıtlı "
 "oyun ve bitirilen seviyeler korunur."
 
-#: src/qt/qml/SettingsPage.qml:29
+#: src/qt/qml/SettingsPage.qml:30
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/qt/qml/SettingsPage.qml:60 src/web/game.js:628
+#: src/qt/qml/SettingsPage.qml:61 src/web/game.js:628
 msgid "General"
 msgstr "Genel"
 
-#: src/qt/qml/SettingsPage.qml:77
-msgid "Dark Themes"
-msgstr "Koyu Temalar"
-
-#: src/qt/qml/SettingsPage.qml:78
-msgid "Light Themes"
-msgstr "Açık Temalar"
-
-#: src/qt/qml/SettingsPage.qml:100
+#: src/qt/qml/SettingsPage.qml:95
 msgid "Language"
 msgstr "Dil"
 
-#: src/qt/qml/SettingsPage.qml:112
+#: src/qt/qml/SettingsPage.qml:107
 msgid "Restart Now"
 msgstr "Şimdi Yeniden Başlat"
 
-#: src/qt/qml/SettingsPage.qml:113
+#: src/qt/qml/SettingsPage.qml:108
 msgid ""
 "The language changes when Sancar starts again. A game played for points is "
 "saved, and can be continued then."
@@ -548,27 +541,27 @@ msgstr ""
 "Dil, Sancar yeniden başlayınca değişir. Puan için oynanan oyun kaydedilir ve "
 "sonra sürdürülebilir."
 
-#: src/qt/qml/SettingsPage.qml:121
+#: src/qt/qml/SettingsPage.qml:116
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: src/qt/qml/SettingsPage.qml:130
+#: src/qt/qml/SettingsPage.qml:125
 msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
-#: src/qt/qml/SettingsPage.qml:131
+#: src/qt/qml/SettingsPage.qml:126
 msgid "For the buttons of the tool bar"
 msgstr "Araç çubuğundaki düğmeler için"
 
-#: src/qt/qml/SettingsPage.qml:139
+#: src/qt/qml/SettingsPage.qml:134
 msgid "High Contrast"
 msgstr "Yüksek Karşıtlık"
 
-#: src/qt/qml/SettingsPage.qml:140
+#: src/qt/qml/SettingsPage.qml:135
 msgid "For the board"
 msgstr "Oyun tahtası için"
 
-#: src/qt/qml/SettingsPage.qml:153
+#: src/qt/qml/SettingsPage.qml:148
 msgid "Reset Settings…"
 msgstr "Ayarları Sıfırla…"
 
@@ -704,14 +697,6 @@ msgstr ""
 "Atomlarını iterek molekülü kurun. Bir atom, bir duvara ya da başka bir atoma "
 "çarpana kadar kayar."
 
-#: src/qt/qml/ThemeAction.qml:32 src/web/game.js:656
-msgid "Light"
-msgstr "Açık"
-
-#: src/qt/qml/ThemeAction.qml:33 src/web/game.js:656
-msgid "Dark"
-msgstr "Koyu"
-
 #: src/web/game.js:584
 msgid "Done"
 msgstr "Bitti"
@@ -771,3 +756,17 @@ msgstr "Tam ekrana geç ya da çık"
 #: src/web/game.js:630
 msgid "Keyboard shortcuts"
 msgstr "Klavye kısayolları"
+
+#: src/web/game.js:656
+msgid "Light"
+msgstr "Açık"
+
+#: src/web/game.js:656
+msgid "Dark"
+msgstr "Koyu"
+
+#~ msgid "Dark Themes"
+#~ msgstr "Koyu Temalar"
+
+#~ msgid "Light Themes"
+#~ msgstr "Açık Temalar"

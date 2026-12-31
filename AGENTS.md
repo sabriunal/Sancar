@@ -26,6 +26,12 @@ libadwaita. That one was removed when GNOME Atomix itself chose GTK 4.
 
 ## Building and testing
 
+The colour themes are in the submodule `subprojects/civit`, whose README
+tells how to work on it and to take a change of it over. A clone needs
+`git submodule update --init`, and Civit is pushed before Sancar, whose
+workflows would not find its commit otherwise. The archives of the source
+that GitHub makes do not have it.
+
 `tools/dev.sh` does what follows with one command, from the top folder of
 the sources, in the KDE SDK, in build folders that are kept between runs:
 
@@ -109,7 +115,7 @@ prefix `Sancar`.
 | `src/qt/main.cpp` | Starts the application: its translations, the About data and the QML engine |
 | `src/qt/application.cpp` | Sets up the translations of the QML, the style of the controls, and the game and the images of the theme for the QML engine, for the application and its tests |
 | `src/qt/sancar-game.cpp` | `SancarGame`: the game for the QML, and its view: the level, the atoms and their moves, the clock, the appearance, the scores and the size of the window |
-| `src/qt/color-theme.cpp` | The colour themes of the window, the same as in Çivi and Çakı; change them there too |
+| `subprojects/civit/` | The colour themes of the window, which Çivi and Çakı have too: a submodule of git |
 | `src/qt/language.cpp` | The language chosen in the settings: set before Qt starts, so a change of it starts the application again |
 | `src/qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
 | `src/qt/core.h` | The headers of the core, for C++ |
@@ -117,7 +123,7 @@ prefix `Sancar`.
 | `src/qt/qml/Main.qml`, `src/qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board, and the sidebar or the panel of the statistics |
 | `src/qt/qml/Board.qml`, `src/qt/qml/GoalView.qml`, `src/qt/qml/StatsCard.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the statistics of the game |
 | `src/qt/qml/StartCard.qml`, `src/qt/qml/LevelsPage.qml` | The card shown while no game is played, with the saved game; the level list |
-| `src/qt/qml/SettingsPage.qml`, `src/qt/qml/ThemeCard.qml`, `src/qt/qml/ThemeAction.qml` | The settings, with a card for each colour theme; the buttons of the style at the top of the main menu |
+| `src/qt/qml/SettingsPage.qml` | The settings; the cards of the colour themes in it, and the buttons at the top of the main menu, are those of Civit |
 | `src/qt/qml/ScoresDialog.qml`, `src/qt/qml/ShortcutsDialog.qml` | The best scores and the keyboard shortcuts; the About page is that of Kirigami Addons |
 
 Its desktop file, metainfo, icons and settings schema are in `data/`. The
@@ -134,11 +140,11 @@ theirs in a `Shortcut` in `GamePage.qml`; each is listed in
 
 The setting `style` is that of the system, light or dark; `light-theme`
 and `dark-theme` tell which colour theme each of the two has, Breeze or
-another one. The colours of a theme are written into a colour scheme of KDE
-in the cache, made from that of Breeze. With the style of the system, the
-window has the user's own colour scheme on the desktop of KDE, and Breeze
-elsewhere. The board only follows whether the window is light or dark, and
-high contrast changes only the board.
+another one. `SancarGame` keeps them for `civit::Themes`, which gives
+the window its colours. With the style of the system, the window has the
+user's own colour scheme on the desktop of KDE, and Breeze elsewhere.
+The board only follows whether the window is light or dark, and high
+contrast changes only the board.
 
 ### The game in the browser
 

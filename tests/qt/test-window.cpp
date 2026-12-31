@@ -154,12 +154,12 @@ private Q_SLOTS:
       {
         QQuickItem *button = nullptr;
 
-        QTRY_VERIFY ((button = w.findItem (QByteArray ("style-").append (style).constData ())) != nullptr);
+        QTRY_VERIFY ((button = w.findItem (QByteArray ("quick-").append (style).constData ())) != nullptr);
         QTRY_VERIFY (button->isVisible () && button->width () > 0);
         QTest::qWait (200);
         QTest::mouseClick (w.window, Qt::LeftButton, Qt::NoModifier,
                            button->mapToScene (QPointF (button->width () / 2, button->height () / 2)).toPoint ());
-        QTRY_COMPARE (w.game->style (), QLatin1String (style));
+        QTRY_COMPARE (w.game->themes ()->mode (), QLatin1String (style));
         QVERIFY (menu->property ("visible").toBool ());
       }
 
@@ -206,16 +206,16 @@ private Q_SLOTS:
     QVERIFY (card != nullptr);
     QTRY_VERIFY (card->isVisible () && card->width () > 0);
     QVERIFY (QMetaObject::invokeMethod (card, "click"));
-    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dracula"));
-    QCOMPARE (w.game->style (), QStringLiteral ("dark"));
+    QCOMPARE (w.game->themes ()->current (), QStringLiteral ("dracula"));
+    QCOMPARE (w.game->themes ()->mode (), QStringLiteral ("dark"));
     QCOMPARE (QGuiApplication::palette ().color (QPalette::Base), QColor (0x28, 0x2a, 0x36));
     QVERIFY (card->property ("checked").toBool ());
     QVERIFY (w.game->floorSource ().contains (QLatin1String ("default-dark")));
-    w.game->setStyle (QStringLiteral ("light"));
-    QCOMPARE (w.game->colorTheme (), QStringLiteral ("light"));
+    w.game->themes ()->setMode (QStringLiteral ("light"));
+    QCOMPARE (w.game->themes ()->current (), QStringLiteral ("light"));
     QVERIFY (!w.game->floorSource ().contains (QLatin1String ("default-dark")));
-    w.game->setStyle (QStringLiteral ("dark"));
-    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dracula"));
+    w.game->themes ()->setMode (QStringLiteral ("dark"));
+    QCOMPARE (w.game->themes ()->current (), QStringLiteral ("dracula"));
     QVERIFY (w.findItem ("settingsTabs")->setProperty ("currentIndex", 0));
     QTRY_VERIFY (restart->isVisible ());
 
@@ -226,10 +226,10 @@ private Q_SLOTS:
     QVERIFY (button->property ("checked").toBool ());
     QVERIFY (w.game->showActionText ());
     QVERIFY (!w.game->highContrast ());
-    QCOMPARE (w.game->style (), QStringLiteral ("system"));
-    w.game->setStyle (QStringLiteral ("dark"));
-    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dark"));
-    w.game->setStyle (QStringLiteral ("system"));
+    QCOMPARE (w.game->themes ()->mode (), QStringLiteral ("system"));
+    w.game->themes ()->setMode (QStringLiteral ("dark"));
+    QCOMPARE (w.game->themes ()->current (), QStringLiteral ("dark"));
+    w.game->themes ()->setMode (QStringLiteral ("system"));
 
     w.key (Qt::Key_Left, Qt::AltModifier);
     QTRY_VERIFY (w.findItem ("settingsPage") == nullptr);

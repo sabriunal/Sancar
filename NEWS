@@ -28,6 +28,7 @@ Under the hood
 - The rules of the game in the browser are compared with those of the core
   with the JavaScript engine of Qt, instead of gjs
 - The Flatpak uses the KDE runtime 6.12
+- The colour themes are in Civit, a module that Çivi and Çakı use too
 
 1.3.2 - December 22, 2026
 =========================

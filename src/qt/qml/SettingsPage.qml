@@ -11,6 +11,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
 import io.github.sabriunal.Sancar
+import io.github.sabriunal.civit
 
 FormCard.FormCardPage {
     id: page
@@ -60,7 +61,7 @@ FormCard.FormCardPage {
                 text: i18n("General")
             }
             Repeater {
-                model: page.themeGroups
+                model: Game.themes.groups
 
                 Controls.TabButton {
                     required property var modelData
@@ -71,12 +72,6 @@ FormCard.FormCardPage {
             }
         }
     }
-
-    // empty where the colour schemes of Breeze are not installed
-    readonly property var themeGroups: [
-        { title: i18n("Dark Themes"), themes: Game.darkThemes },
-        { title: i18n("Light Themes"), themes: Game.lightThemes }
-    ].filter(group => group.themes.length > 0)
 
     ColumnLayout {
         Layout.fillWidth: true
@@ -158,47 +153,18 @@ FormCard.FormCardPage {
     }
 
     Repeater {
-        model: page.themeGroups
+        model: Game.themes.groups
 
-        ColumnLayout {
-            id: group
-
+        ThemeGrid {
             required property int index
             required property var modelData
 
-            Layout.fillWidth: true
+            maximumWidth: tabs.width
+            Layout.topMargin: Kirigami.Units.largeSpacing
             Layout.leftMargin: page.scrollBarWidth
-            spacing: 0
             visible: tabs.currentIndex === index + 1
-
-            FormCard.FormCard {
-                maximumWidth: tabs.width
-                Layout.topMargin: Kirigami.Units.largeSpacing
-
-                GridLayout {
-                    Layout.fillWidth: true
-                    Layout.margins: Kirigami.Units.largeSpacing
-                    columns: Math.max(1, Math.floor(width / (Kirigami.Units.gridUnit * 8)))
-                    columnSpacing: Kirigami.Units.largeSpacing
-                    rowSpacing: Kirigami.Units.largeSpacing
-                    uniformCellWidths: true
-
-                    Repeater {
-                        model: group.modelData.themes
-
-                        ThemeCard {
-                            required property var modelData
-
-                            // for the tests
-                            objectName: "theme-" + modelData.value
-                            Layout.fillWidth: true
-                            theme: modelData
-                            checked: Game.colorTheme === modelData.value
-                            onClicked: Game.colorTheme = modelData.value
-                        }
-                    }
-                }
-            }
+            themes: Game.themes
+            group: modelData
         }
     }
 

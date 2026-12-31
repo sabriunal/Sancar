@@ -18,7 +18,7 @@ app_args = [
   '-DQT_NO_KEYWORDS',
 ]
 
-app_dependencies = core_dependencies + [qt_dep] + kf_deps
+app_dependencies = core_dependencies + [qt_dep, civit_dep] + kf_deps
 
 # the game for the QML and the setting up of the application, which its
 # tests use too
@@ -26,8 +26,6 @@ sancar_lib = static_library('sancar-app',
   [
     'application.cpp',
     'application.h',
-    'color-theme.cpp',
-    'color-theme.h',
     'language.cpp',
     'language.h',
     'sancar-game.cpp',

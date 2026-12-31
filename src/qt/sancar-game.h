@@ -19,6 +19,7 @@
 
 #include "core.h"
 
+#include <civit/themes.h>
 #include <QAbstractListModel>
 #include <QElapsedTimer>
 #include <QObject>
@@ -110,18 +111,13 @@ class SancarGame : public QObject
   Q_PROPERTY (int goalCols READ goalCols NOTIFY levelChanged)
   Q_PROPERTY (AtomModel *atoms READ atoms CONSTANT)
 
-  /* the style chosen: "system", "light" or "dark"; and if the board has
-   * high contrast even when the system does not ask for it */
-  Q_PROPERTY (QString style READ style WRITE setStyle NOTIFY appearanceChanged)
+  /* if the board has high contrast even when the system does not ask
+   * for it */
   Q_PROPERTY (bool highContrast READ highContrast WRITE setHighContrast NOTIFY appearanceChanged)
 
-  /* the colour theme of the window, the one of the light or the dark
-   * style chosen last, or "system"; those that can be chosen; and the
-   * colours of the themes of both styles, for the menu */
-  Q_PROPERTY (QString colorTheme READ colorTheme WRITE setColorTheme NOTIFY appearanceChanged)
-  Q_PROPERTY (QVariantList lightThemes READ lightThemes CONSTANT)
-  Q_PROPERTY (QVariantList darkThemes READ darkThemes CONSTANT)
-  Q_PROPERTY (QVariantMap stylePreviews READ stylePreviews NOTIFY appearanceChanged)
+  /* the colour theme of the window, that of the system, or a light or a
+   * dark one, and those that can be chosen, for the QML of Civit */
+  Q_PROPERTY (civit::Themes *themes READ themes CONSTANT)
 
   /* the language chosen, empty for that of the system, those that can be
    * chosen, and whether the one chosen waits for a restart */
@@ -191,16 +187,10 @@ public:
   int goalCols () const { return m_goalCols; }
   AtomModel *atoms () { return &m_atoms; }
 
-  QString style () const;
-  void setStyle (const QString &style);
   bool highContrast () const;
   void setHighContrast (bool highContrast);
 
-  QString colorTheme () const;
-  void setColorTheme (const QString &id);
-  QVariantList lightThemes () const;
-  QVariantList darkThemes () const;
-  QVariantMap stylePreviews () const;
+  civit::Themes *themes () { return &m_themes; }
 
   QString language () const;
   void setLanguage (const QString &language);
@@ -308,8 +298,8 @@ private:
 
   static void onSettingChanged (GSettings *settings, const gchar *key, SancarGame *self);
 
-  QString themeOfStyle (bool dark) const;
-  void applyStyle ();
+  void loadThemes ();
+  void saveThemes ();
   void updateTheme ();
   QString source (Tile *tile) const;
   void updateSources ();
@@ -324,6 +314,9 @@ private:
   ThemeManager *m_tm = nullptr;
   Theme *m_theme = nullptr;
   GSettings *m_settings = nullptr;
+  /* outside of the desktop of KDE, the window has Breeze */
+  civit::Themes m_themes { civit::Themes::SystemColors::Breeze };
+  bool m_savingThemes = false;
   AtomixScores *m_scores = nullptr;
   AtomixScore *m_newScore = nullptr;    /* belongs to m_scores */
   bool m_nameUnwritten = false;         /* told once */

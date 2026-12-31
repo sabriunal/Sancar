@@ -7,7 +7,7 @@
  * without a screen. The steps are in STEPS, separated by ";":
  *
  *   size:WxH        resize the window
- *   set:NAME=VALUE  set a property of the game (style=dark,
+ *   set:NAME=VALUE  set a property of the game (themes.mode=dark,
  *                   highContrast=true, ...)
  *   call:METHOD     call a method of the game without arguments (newGame,
  *                   endGame, togglePause, ...)
@@ -29,6 +29,7 @@
 #include <QMetaObject>
 #include <QMouseEvent>
 #include <QQmlEngine>
+#include <QQmlProperty>
 #include <QQuickWindow>
 #include <QTimer>
 #include <cstdio>
@@ -83,7 +84,8 @@ static void next ()
       QString value = arg.section ('=', 1);
       QVariant v = value == "true" ? QVariant (true) : value == "false" ? QVariant (false) : QVariant (value);
 
-      game->setProperty (arg.section ('=', 0, 0).toUtf8 ().constData (), v);
+      if (!QQmlProperty (game, arg.section ('=', 0, 0)).write (v))
+        fprintf (stderr, "steps: %s is not set\n", qPrintable (arg));
     }
   else if (command == "call")
     QMetaObject::invokeMethod (game, arg.toUtf8 ().constData ());
