@@ -3,6 +3,9 @@ runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
 command: sancar
+# all the translations are in the application, since its language can be
+# chosen in the settings
+separate-locales: false
 finish-args:
   - --share=ipc
   - --socket=fallback-x11

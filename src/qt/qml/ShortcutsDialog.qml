@@ -43,6 +43,7 @@ Kirigami.Dialog {
             shortcuts: [
                 [i18nc("shortcut window", "Toggle main menu"), ["F10"]],
                 [i18nc("shortcut window", "Toggle fullscreen"), ["F11"]],
+                [i18n("Settings"), ["Ctrl+,"]],
                 [i18nc("shortcut window", "Keyboard shortcuts"), ["Ctrl+?"]],
                 [i18nc("shortcut window", "About"), ["Shift+F1"]],
                 [i18nc("shortcut window", "Close window"), ["Ctrl+W"]],

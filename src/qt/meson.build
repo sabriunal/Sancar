@@ -26,6 +26,8 @@ sancar_lib = static_library('sancar-app',
   [
     'application.cpp',
     'application.h',
+    'language.cpp',
+    'language.h',
     'sancar-game.cpp',
     'sancar-game.h',
     'tile-image-provider.cpp',

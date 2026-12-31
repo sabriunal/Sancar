@@ -19,6 +19,8 @@
 
 #include "sancar-game.h"
 
+#include "language.h"
+
 #include <KColorSchemeManager>
 #include <QAccessibilityHints>
 #include <QGuiApplication>
@@ -198,6 +200,10 @@ SancarGame::SancarGame (QObject *parent)
   qApp->installEventFilter (this);
   g_signal_connect (m_settings, "changed::style", G_CALLBACK (onSettingChanged), this);
   g_signal_connect (m_settings, "changed::high-contrast", G_CALLBACK (onSettingChanged), this);
+  g_signal_connect_swapped (m_settings, "changed::language",
+                            G_CALLBACK (+[] (SancarGame *self) { Q_EMIT self->settingsChanged (); }), this);
+  g_signal_connect_swapped (m_settings, "changed::show-action-text",
+                            G_CALLBACK (+[] (SancarGame *self) { Q_EMIT self->settingsChanged (); }), this);
 }
 
 bool SancarGame::eventFilter (QObject *object, QEvent *event)
@@ -234,6 +240,49 @@ bool SancarGame::highContrast () const
 void SancarGame::setHighContrast (bool highContrast)
 {
   g_settings_set_boolean (m_settings, "high-contrast", highContrast);
+}
+
+QString SancarGame::language () const
+{
+  g_autofree gchar *language = g_settings_get_string (m_settings, "language");
+
+  return fromUtf8 (language);
+}
+
+void SancarGame::setLanguage (const QString &language)
+{
+  g_settings_set_string (m_settings, "language", language.toUtf8 ().constData ());
+}
+
+QVariantList SancarGame::languages () const
+{
+  return sancarLanguages ();
+}
+
+bool SancarGame::languageNeedsRestart () const
+{
+  return language () != sancarCurrentLanguage ();
+}
+
+bool SancarGame::showActionText () const
+{
+  return g_settings_get_boolean (m_settings, "show-action-text");
+}
+
+void SancarGame::setShowActionText (bool showActionText)
+{
+  g_settings_set_boolean (m_settings, "show-action-text", showActionText);
+}
+
+void SancarGame::resetSettings ()
+{
+  for (const char *key : { "language", "show-action-text", "style", "high-contrast" })
+    g_settings_reset (m_settings, key);
+}
+
+void SancarGame::restart ()
+{
+  sancarRestart ();
 }
 
 void SancarGame::onSettingChanged (GSettings *, const gchar *key, SancarGame *self)

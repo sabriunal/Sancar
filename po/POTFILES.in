@@ -20,13 +20,16 @@ data/level/pyran.atomix.xml.in
 data/level/transbutylen.atomix.xml.in
 data/level/water.atomix.xml.in
 src/core/game.c
+src/qt/language.cpp
 src/qt/main.cpp
 src/qt/sancar-game.cpp
 src/qt/qml/GamePage.qml
 src/qt/qml/LevelsPage.qml
 src/qt/qml/Main.qml
 src/qt/qml/ScoresDialog.qml
+src/qt/qml/SettingsPage.qml
 src/qt/qml/ShortcutsDialog.qml
 src/qt/qml/StatsCard.qml
 src/qt/qml/StartCard.qml
+src/qt/qml/ThemeAction.qml
 src/web/game.js

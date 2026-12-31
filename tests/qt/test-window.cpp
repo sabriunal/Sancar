@@ -148,8 +148,69 @@ private Q_SLOTS:
               QStringLiteral ("application-menu"));
 
     QObject *menu = openMenuButton ()->property ("menu").value<QObject *> ();
+
+    /* the style is chosen at its top, and the menu stays open */
+    for (const char *style : { "dark", "light", "system" })
+      {
+        QQuickItem *button = nullptr;
+
+        QTRY_VERIFY ((button = w.findItem (QByteArray ("style-").append (style).constData ())) != nullptr);
+        QTRY_VERIFY (button->isVisible () && button->width () > 0);
+        QTest::qWait (200);
+        QTest::mouseClick (w.window, Qt::LeftButton, Qt::NoModifier,
+                           button->mapToScene (QPointF (button->width () / 2, button->height () / 2)).toPoint ());
+        QTRY_COMPARE (w.game->style (), QLatin1String (style));
+        QVERIFY (menu->property ("visible").toBool ());
+      }
+
     w.key (Qt::Key_Escape);
     QTRY_VERIFY (!menu->property ("visible").toBool ());
+  }
+
+  /* the shortcuts of the actions in the menu work while it is closed */
+  void menuShortcuts ()
+  {
+    QVERIFY (w.game->practice ());
+    w.key (Qt::Key_N, Qt::ControlModifier);
+    QTRY_VERIFY (w.game->running () && !w.game->practice ());
+  }
+
+  /* Ctrl+, shows the settings, which are changed there and reset */
+  void settings ()
+  {
+    QObject *button = nullptr;
+
+    w.key (Qt::Key_Comma, Qt::ControlModifier);
+    QTRY_VERIFY (w.findItem ("settingsPage") != nullptr);
+
+    QVERIFY (w.game->showActionText ());
+    button = w.findItem ("actionTextSetting");
+    QVERIFY (button != nullptr);
+    QVERIFY (button->property ("checked").toBool ());
+    QVERIFY (QMetaObject::invokeMethod (button, "toggle"));
+    QVERIFY (QMetaObject::invokeMethod (button, "toggled"));
+    QTRY_VERIFY (!w.game->showActionText ());
+
+    /* the restart is offered once another language is chosen */
+    QQuickItem *restart = w.findItem ("restartButton");
+    QVERIFY (restart != nullptr);
+    QVERIFY (!restart->isVisible ());
+    w.game->setLanguage (QStringLiteral ("en"));
+    QTRY_VERIFY (restart->isVisible ());
+    QCOMPARE (w.findItem ("languageSetting")->property ("currentIndex").toInt (), 1);
+
+    w.game->setStyle (QStringLiteral ("dark"));
+    w.game->setHighContrast (true);
+    w.game->resetSettings ();
+    QTRY_VERIFY (!restart->isVisible ());
+    QCOMPARE (w.findItem ("languageSetting")->property ("currentIndex").toInt (), 0);
+    QVERIFY (button->property ("checked").toBool ());
+    QVERIFY (w.game->showActionText ());
+    QVERIFY (!w.game->highContrast ());
+    QCOMPARE (w.game->style (), QStringLiteral ("system"));
+
+    w.key (Qt::Key_Left, Qt::AltModifier);
+    QTRY_VERIFY (w.findItem ("settingsPage") == nullptr);
   }
 
   /* Ctrl+L shows the level list, and the level chosen in it is played

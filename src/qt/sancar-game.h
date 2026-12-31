@@ -115,6 +115,14 @@ class SancarGame : public QObject
   Q_PROPERTY (QString style READ style WRITE setStyle NOTIFY appearanceChanged)
   Q_PROPERTY (bool highContrast READ highContrast WRITE setHighContrast NOTIFY appearanceChanged)
 
+  /* the language chosen, empty for that of the system, those that can be
+   * chosen, and whether the one chosen waits for a restart */
+  Q_PROPERTY (QString language READ language WRITE setLanguage NOTIFY settingsChanged)
+  Q_PROPERTY (QVariantList languages READ languages CONSTANT)
+  Q_PROPERTY (bool languageNeedsRestart READ languageNeedsRestart NOTIFY settingsChanged)
+  /* the buttons of the tool bar have a text beside their icon */
+  Q_PROPERTY (bool showActionText READ showActionText WRITE setShowActionText NOTIFY settingsChanged)
+
   /* the best scores, the best first: rank, player, points, and whether
    * it is the score of the game that just ended */
   Q_PROPERTY (QVariantList bestScores READ bestScores NOTIFY scoresChanged)
@@ -180,6 +188,13 @@ public:
   bool highContrast () const;
   void setHighContrast (bool highContrast);
 
+  QString language () const;
+  void setLanguage (const QString &language);
+  QVariantList languages () const;
+  bool languageNeedsRestart () const;
+  bool showActionText () const;
+  void setShowActionText (bool showActionText);
+
   QVariantList bestScores () const;
   bool hasNewScore () const { return m_newScore != nullptr; }
 
@@ -222,6 +237,11 @@ public:
   Q_INVOKABLE void setPlayerName (const QString &name);
   /* the best scores have been shown: the new one is no longer new */
   Q_INVOKABLE void scoresClosed ();
+  /* the settings of the settings page and the style as they were at
+   * first; the scores, the saved game and the finished levels stay */
+  Q_INVOKABLE void resetSettings ();
+  /* starts the application again, for its language */
+  Q_INVOKABLE void restart ();
   Q_INVOKABLE void saveWindow (int width, int height, bool maximized);
   /* a shortcut, such as "Ctrl+N", as it is shown to the user */
   Q_INVOKABLE QString keyText (const QString &keys) const;
@@ -238,6 +258,7 @@ Q_SIGNALS:
   void moleculeBuilt (int delay);
   void message (const QString &text);
   void appearanceChanged ();
+  void settingsChanged ();
   void scoresChanged ();
   /* a game ended with one of the best scores */
   void newBestScore ();

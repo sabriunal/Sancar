@@ -48,6 +48,16 @@
       <summary>High contrast</summary>
       <description>Whether the board is drawn with high contrast. When false, the board has high contrast only if the system asks for it.</description>
     </key>
+    <key name="language" type="s">
+      <default>''</default>
+      <summary>Language</summary>
+      <description>The language of the application, as “tr”; empty for that of the system.</description>
+    </key>
+    <key name="show-action-text" type="b">
+      <default>true</default>
+      <summary>Text beside the icons</summary>
+      <description>Whether the buttons of the tool bar have a text beside their icon, where there is room for it.</description>
+    </key>
     <key name="window-width" type="i">
       <range min="1" max="32767"/>
       <default>1000</default>

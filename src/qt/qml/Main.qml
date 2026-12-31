@@ -59,6 +59,14 @@ Kirigami.ApplicationWindow {
         FormCard.AboutPage {}
     }
 
+    Component {
+        id: settingsPage
+        SettingsPage {
+            // for the tests
+            objectName: "settingsPage"
+        }
+    }
+
     ScoresDialog {
         id: scoresDialog
         // for the tests
@@ -79,6 +87,11 @@ Kirigami.ApplicationWindow {
     function showAbout() {
         if (pageStack.layers.depth === 1)
             pageStack.layers.push(aboutPage)
+    }
+
+    function showSettings() {
+        if (pageStack.layers.depth === 1)
+            pageStack.layers.push(settingsPage)
     }
 
     function showScores() {

@@ -20,13 +20,17 @@
 #include "config.h"
 
 #include "application.h"
+#include "language.h"
 #include "sancar-game.h"
 
 #include <KAboutData>
 #include <KLocalizedString>
 #include <QApplication>
 #include <QIcon>
+#include <QLibraryInfo>
+#include <QLocale>
 #include <QQmlApplicationEngine>
+#include <QTranslator>
 
 /* a string translated with gettext, which is UTF-8 */
 static QString qs (const char *text)
@@ -104,7 +108,7 @@ static KAboutData aboutData ()
   return about;
 }
 
-int main (int argc, char *argv[])
+static int run (int argc, char *argv[])
 {
   /* the core and the levels are translated with gettext, the QML with
    * KI18n, which reads the same catalogue */
@@ -120,10 +124,19 @@ int main (int argc, char *argv[])
   if (!qEnvironmentVariableIsSet ("QML_DISABLE_DISK_CACHE"))
     qputenv ("QML_DISABLE_DISK_CACHE", "1");
 
+  sancarApplyLanguage ();
+
   /* a QApplication, not a QGuiApplication: the style of the KDE desktop
    * draws the controls with a QStyle */
   QApplication app (argc, argv);
   sancarSetUpApplication ();
+
+  /* the texts of Qt itself, as those of the buttons of the dialogs */
+  QTranslator translator;
+  if (translator.load (QLocale (), QStringLiteral ("qtbase"), QStringLiteral ("_"),
+                       QLibraryInfo::path (QLibraryInfo::TranslationsPath)))
+    QCoreApplication::installTranslator (&translator);
+
   KAboutData::setApplicationData (aboutData ());
   app.setWindowIcon (QIcon::fromTheme (QStringLiteral (APP_ID)));
 
@@ -140,4 +153,13 @@ int main (int argc, char *argv[])
     return 1;
 
   return app.exec ();
+}
+
+int main (int argc, char *argv[])
+{
+  int status = run (argc, argv);
+
+  /* another language was chosen */
+  sancarRestartIfWanted (argv[0]);
+  return status;
 }

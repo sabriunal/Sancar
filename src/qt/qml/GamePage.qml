@@ -33,15 +33,19 @@ Kirigami.Page {
         return text.replace("_", "&")
     }
 
-    // the actions in the order of the main menu; those of the moves are
-    // buttons of the tool bar too. They are disabled, not hidden, while no game is played. There are no
-    // separators: the menu does not show them, and the tool bar would
-    // show one between its buttons.
+    // the buttons of the tool bar have a text beside their icon, unless
+    // the settings tell otherwise; they lose it where there is no room
+    readonly property int buttonHint: Kirigami.DisplayHint.KeepVisible
+        | (Game.showActionText ? 0 : Kirigami.DisplayHint.IconOnly)
+
+    // The buttons are disabled, not hidden, while no game is played. The
+    // main menu is an action of its own: the one Kirigami makes of what has
+    // no room cannot have a text.
     actions: [
         Kirigami.Action {
             text: i18n("Statistics")
             icon.name: "view-statistics"
-            displayHint: Kirigami.DisplayHint.IconOnly
+            displayHint: page.buttonHint
             visible: !page.sidebar
             enabled: Game.running
             // on a wide window, the statistics are always beside the board
@@ -51,149 +55,142 @@ Kirigami.Page {
             onTriggered: statsPanel.opened ? statsPanel.close() : statsPanel.open()
         },
         Kirigami.Action {
-            text: i18n("New Game")
-            icon.name: "document-new"
-            shortcut: "Ctrl+N"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            enabled: !Game.paused
-            onTriggered: {
-                Game.endGame()
-                Game.newGame()
-            }
-        },
-        Kirigami.Action {
-            text: i18n("End Game")
-            icon.name: "process-stop"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            enabled: Game.running
-            onTriggered: Game.endGame()
-        },
-        Kirigami.Action {
-            text: i18n("Pause/Continue Game")
+            text: Game.paused ? i18n("Continue") : i18n("Pause")
+            tooltip: i18n("Pause/Continue Game")
             icon.name: Game.paused ? "media-playback-start" : "media-playback-pause"
             shortcut: "Ctrl+P"
-            displayHint: Kirigami.DisplayHint.IconOnly
+            displayHint: page.buttonHint
             enabled: Game.running && !Game.celebrating
             onTriggered: Game.togglePause()
         },
         Kirigami.Action {
-            text: i18n("Select Level…")
-            icon.name: "view-list-details"
-            shortcut: "Ctrl+L"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            enabled: !Game.paused
-            onTriggered: applicationWindow().showLevels()
-        },
-        Kirigami.Action {
-            text: i18n("Reset Level")
-            icon.name: "view-refresh"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            enabled: Game.running && Game.canUndo && !Game.paused && !Game.celebrating
-            onTriggered: Game.restartLevel()
-        },
-        Kirigami.Action {
-            text: i18n("Undo Move")
+            text: i18n("Undo")
+            tooltip: i18n("Undo Move")
             icon.name: "edit-undo"
             shortcut: StandardKey.Undo
-            displayHint: Kirigami.DisplayHint.IconOnly
+            displayHint: page.buttonHint
             enabled: Game.running && Game.canUndo && !Game.paused
             onTriggered: Game.undo()
         },
         Kirigami.Action {
-            text: i18n("Redo Move")
+            text: i18n("Redo")
+            tooltip: i18n("Redo Move")
             icon.name: "edit-redo"
             // the same everywhere, whatever the platform takes for redo
             shortcut: "Ctrl+Shift+Z"
-            displayHint: Kirigami.DisplayHint.IconOnly
+            displayHint: page.buttonHint
             enabled: Game.running && Game.canRedo && !Game.paused
             onTriggered: Game.redo()
         },
         Kirigami.Action {
-            text: page.mnemonic(i18n("_Appearance"))
-            icon.name: "preferences-desktop-theme"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
+            id: menuAction
 
+            text: i18n("Menu")
+            tooltip: i18n("Main Menu")
+            icon.name: "application-menu"
+            displayHint: page.buttonHint | Kirigami.DisplayHint.HideChildIndicator
+
+            ThemeAction {}
             Kirigami.Action {
-                text: page.mnemonic(i18n("Follow _System"))
-                checkable: true
-                checked: Game.style === "system"
-                Controls.ActionGroup.group: styleGroup
-                onTriggered: Game.style = "system"
+                separator: true
             }
             Kirigami.Action {
-                text: page.mnemonic(i18n("_Light"))
-                checkable: true
-                checked: Game.style === "light"
-                Controls.ActionGroup.group: styleGroup
-                onTriggered: Game.style = "light"
+                id: newGameAction
+
+                text: i18n("New Game")
+                icon.name: "document-new"
+                enabled: !Game.paused
+                onTriggered: {
+                    Game.endGame()
+                    Game.newGame()
+                }
             }
             Kirigami.Action {
-                text: page.mnemonic(i18n("_Dark"))
+                text: i18n("End Game")
+                icon.name: "process-stop"
+                enabled: Game.running
+                onTriggered: Game.endGame()
+            }
+            Kirigami.Action {
+                id: selectLevelAction
+
+                text: i18n("Select Level…")
+                icon.name: "view-list-details"
+                enabled: !Game.paused
+                onTriggered: applicationWindow().showLevels()
+            }
+            Kirigami.Action {
+                text: i18n("Reset Level")
+                icon.name: "view-refresh"
+                enabled: Game.running && Game.canUndo && !Game.paused && !Game.celebrating
+                onTriggered: Game.restartLevel()
+            }
+            Kirigami.Action {
+                text: page.mnemonic(i18n("_Scores"))
+                icon.name: "games-highscores"
+                onTriggered: applicationWindow().showScores()
+            }
+            Kirigami.Action {
+                id: fullscreenAction
+
+                text: page.mnemonic(i18n("_Fullscreen"))
+                icon.name: "view-fullscreen"
                 checkable: true
-                checked: Game.style === "dark"
-                Controls.ActionGroup.group: styleGroup
-                onTriggered: Game.style = "dark"
+                checked: applicationWindow().visibility === Window.FullScreen
+                onTriggered: applicationWindow().toggleFullScreen()
             }
             Kirigami.Action {
                 separator: true
             }
             Kirigami.Action {
-                text: page.mnemonic(i18n("High _Contrast"))
-                checkable: true
-                checked: Game.highContrast
-                onTriggered: Game.highContrast = checked
+                id: settingsAction
+
+                text: i18n("Settings")
+                icon.name: "configure"
+                onTriggered: applicationWindow().showSettings()
             }
-        },
-        Kirigami.Action {
-            text: page.mnemonic(i18n("_Fullscreen"))
-            icon.name: "view-fullscreen"
-            shortcut: "F11"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            checkable: true
-            checked: applicationWindow().visibility === Window.FullScreen
-            onTriggered: applicationWindow().toggleFullScreen()
-        },
-        Kirigami.Action {
-            text: page.mnemonic(i18n("_Scores"))
-            icon.name: "games-highscores"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            onTriggered: applicationWindow().showScores()
-        },
-        Kirigami.Action {
-            text: page.mnemonic(i18n("_Keyboard Shortcuts"))
-            icon.name: "input-keyboard"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            onTriggered: applicationWindow().showShortcuts()
-        },
-        Kirigami.Action {
-            text: i18n("About Sancar")
-            icon.name: "help-about"
-            shortcut: "Shift+F1"
-            displayHint: Kirigami.DisplayHint.AlwaysHide
-            onTriggered: applicationWindow().showAbout()
+            Kirigami.Action {
+                text: page.mnemonic(i18n("_Keyboard Shortcuts"))
+                icon.name: "input-keyboard"
+                onTriggered: applicationWindow().showShortcuts()
+            }
+            Kirigami.Action {
+                id: aboutAction
+
+                text: i18n("About Sancar")
+                icon.name: "help-about"
+                onTriggered: applicationWindow().showAbout()
+            }
         }
     ]
 
-    // the main menu has the icon of a menu, not the three dots Kirigami
-    // gives to the overflow button of a tool bar
-    readonly property string menuIcon: "application-menu"
-
-    onGlobalToolBarItemChanged: setMenuIcon(globalToolBarItem)
-
-    function setMenuIcon(item) {
-        if (!item)
-            return
-        if (item.overflowIconName !== undefined)
-            item.overflowIconName = menuIcon
-        else
-            for (let i = 0; i < item.children.length; i++)
-                setMenuIcon(item.children[i])
+    // the shortcuts of the main menu, which does not show them: they are in
+    // the dialog of the keyboard shortcuts
+    Shortcut {
+        sequence: "Ctrl+N"
+        enabled: newGameAction.enabled
+        onActivated: newGameAction.trigger()
     }
-
-    Controls.ActionGroup {
-        id: styleGroup
+    Shortcut {
+        sequence: "Ctrl+L"
+        enabled: selectLevelAction.enabled
+        onActivated: selectLevelAction.trigger()
     }
-
+    Shortcut {
+        sequence: "F11"
+        enabled: fullscreenAction.enabled
+        onActivated: fullscreenAction.trigger()
+    }
+    Shortcut {
+        sequence: "Ctrl+,"
+        enabled: settingsAction.enabled
+        onActivated: settingsAction.trigger()
+    }
+    Shortcut {
+        sequence: "Shift+F1"
+        enabled: aboutAction.enabled
+        onActivated: aboutAction.trigger()
+    }
     // the shortcuts that have no item in the menu
     Shortcut {
         sequence: "Ctrl+Y"
@@ -219,8 +216,7 @@ Kirigami.Page {
         sequence: "Ctrl+W"
         onActivated: applicationWindow().close()
     }
-    // F10 opens the main menu: that of the overflow button of the tool
-    // bar, which Kirigami makes
+    // F10 opens the main menu, whose button Kirigami makes
     Shortcut {
         sequence: "F10"
         onActivated: {
@@ -233,8 +229,7 @@ Kirigami.Page {
     }
 
     function findMenuButton(item) {
-        if (item.visible && item.menuActions !== undefined && item.menuActions.length > 0
-                && item.action && item.action.icon.name === menuIcon)
+        if (item.visible && item.menuActions !== undefined && item.action === menuAction)
             return item
         for (let i = 0; i < item.children.length; i++) {
             const found = findMenuButton(item.children[i])
