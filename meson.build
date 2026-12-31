@@ -29,6 +29,7 @@ qt_dep = dependency('qt6',
 )
 kf_deps = [
   dependency('KF6I18n', version: '>= 6.8', method: 'cmake', modules: ['KF6::I18n', 'KF6::I18nQml']),
+  dependency('KF6Config', version: '>= 6.8', method: 'cmake', modules: ['KF6::ConfigCore']),
   dependency('KF6CoreAddons', version: '>= 6.8', method: 'cmake', modules: ['KF6::CoreAddons']),
   dependency('KF6ColorScheme', version: '>= 6.19', method: 'cmake', modules: ['KF6::ColorScheme']),
 ]

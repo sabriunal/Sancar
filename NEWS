@@ -5,6 +5,10 @@ New features
 - A settings page, with Ctrl+, or in the main menu: the language of the
   application, whether the buttons of the tool bar have a text beside
   their icon, high contrast, and a button to reset the settings
+- 28 colour themes for the window beside those of Breeze, dark and light,
+  as Dracula, Nord, Catppuccin, Solarized and Tokyo Night: they are chosen
+  in the settings, and the buttons in the menu bring back the light and the
+  dark one chosen last
 
 Changes
 - Sancar has one application, made with Qt and Kirigami: the one that was

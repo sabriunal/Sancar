@@ -115,6 +115,14 @@ class SancarGame : public QObject
   Q_PROPERTY (QString style READ style WRITE setStyle NOTIFY appearanceChanged)
   Q_PROPERTY (bool highContrast READ highContrast WRITE setHighContrast NOTIFY appearanceChanged)
 
+  /* the colour theme of the window, the one of the light or the dark
+   * style chosen last, or "system"; those that can be chosen; and the
+   * colours of the themes of both styles, for the menu */
+  Q_PROPERTY (QString colorTheme READ colorTheme WRITE setColorTheme NOTIFY appearanceChanged)
+  Q_PROPERTY (QVariantList lightThemes READ lightThemes CONSTANT)
+  Q_PROPERTY (QVariantList darkThemes READ darkThemes CONSTANT)
+  Q_PROPERTY (QVariantMap stylePreviews READ stylePreviews NOTIFY appearanceChanged)
+
   /* the language chosen, empty for that of the system, those that can be
    * chosen, and whether the one chosen waits for a restart */
   Q_PROPERTY (QString language READ language WRITE setLanguage NOTIFY settingsChanged)
@@ -187,6 +195,12 @@ public:
   void setStyle (const QString &style);
   bool highContrast () const;
   void setHighContrast (bool highContrast);
+
+  QString colorTheme () const;
+  void setColorTheme (const QString &id);
+  QVariantList lightThemes () const;
+  QVariantList darkThemes () const;
+  QVariantMap stylePreviews () const;
 
   QString language () const;
   void setLanguage (const QString &language);
@@ -294,6 +308,7 @@ private:
 
   static void onSettingChanged (GSettings *settings, const gchar *key, SancarGame *self);
 
+  QString themeOfStyle (bool dark) const;
   void applyStyle ();
   void updateTheme ();
   QString source (Tile *tile) const;

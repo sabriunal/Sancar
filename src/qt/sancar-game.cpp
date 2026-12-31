@@ -19,6 +19,7 @@
 
 #include "sancar-game.h"
 
+#include "color-theme.h"
 #include "language.h"
 
 #include <KColorSchemeManager>
@@ -199,6 +200,8 @@ SancarGame::SancarGame (QObject *parent)
            &QAccessibilityHints::contrastPreferenceChanged, this, &SancarGame::updateTheme);
   qApp->installEventFilter (this);
   g_signal_connect (m_settings, "changed::style", G_CALLBACK (onSettingChanged), this);
+  g_signal_connect (m_settings, "changed::light-theme", G_CALLBACK (onSettingChanged), this);
+  g_signal_connect (m_settings, "changed::dark-theme", G_CALLBACK (onSettingChanged), this);
   g_signal_connect (m_settings, "changed::high-contrast", G_CALLBACK (onSettingChanged), this);
   g_signal_connect_swapped (m_settings, "changed::language",
                             G_CALLBACK (+[] (SancarGame *self) { Q_EMIT self->settingsChanged (); }), this);
@@ -242,6 +245,61 @@ void SancarGame::setHighContrast (bool highContrast)
   g_settings_set_boolean (m_settings, "high-contrast", highContrast);
 }
 
+/* the theme chosen last for the light or the dark style */
+QString SancarGame::themeOfStyle (bool dark) const
+{
+  g_autofree gchar *chosen = g_settings_get_string (m_settings, dark ? "dark-theme" : "light-theme");
+  QString id = fromUtf8 (chosen);
+
+  /* the setting may tell of a theme that is not there */
+  if (colorThemeExists (id) && colorThemeIsDark (id) == dark)
+    return id;
+
+  return dark ? QStringLiteral ("dark") : QStringLiteral ("light");
+}
+
+QString SancarGame::colorTheme () const
+{
+  QString style = this->style ();
+
+  return style == QLatin1String ("system") ? style : themeOfStyle (style == QLatin1String ("dark"));
+}
+
+void SancarGame::setColorTheme (const QString &id)
+{
+  if (!colorThemeExists (id))
+    {
+      setStyle (QStringLiteral ("system"));
+      return;
+    }
+
+  bool dark = colorThemeIsDark (id);
+
+  g_settings_set_string (m_settings, dark ? "dark-theme" : "light-theme", id.toUtf8 ().constData ());
+  setStyle (dark ? QStringLiteral ("dark") : QStringLiteral ("light"));
+}
+
+QVariantList SancarGame::lightThemes () const
+{
+  return colorThemeList (false);
+}
+
+QVariantList SancarGame::darkThemes () const
+{
+  return colorThemeList (true);
+}
+
+QVariantMap SancarGame::stylePreviews () const
+{
+  /* the colours of the desktop are not known here */
+  return {
+    { QStringLiteral ("system"), QVariantList { colorThemePreview (QStringLiteral ("light")),
+                                                colorThemePreview (QStringLiteral ("dark")) } },
+    { QStringLiteral ("light"), QVariantList { colorThemePreview (themeOfStyle (false)) } },
+    { QStringLiteral ("dark"), QVariantList { colorThemePreview (themeOfStyle (true)) } },
+  };
+}
+
 QString SancarGame::language () const
 {
   g_autofree gchar *language = g_settings_get_string (m_settings, "language");
@@ -276,7 +334,8 @@ void SancarGame::setShowActionText (bool showActionText)
 
 void SancarGame::resetSettings ()
 {
-  for (const char *key : { "language", "show-action-text", "style", "high-contrast" })
+  for (const char *key : { "language", "show-action-text", "style", "light-theme", "dark-theme",
+                           "high-contrast" })
     g_settings_reset (m_settings, key);
 }
 
@@ -287,32 +346,27 @@ void SancarGame::restart ()
 
 void SancarGame::onSettingChanged (GSettings *, const gchar *key, SancarGame *self)
 {
-  if (g_str_equal (key, "style"))
-    self->applyStyle ();
-  else
+  if (g_str_equal (key, "high-contrast"))
     self->updateTheme ();
+  else
+    self->applyStyle ();
   Q_EMIT self->appearanceChanged ();
 }
 
-/* The colours of the window: Breeze, light or dark, as chosen or as the
- * system asks; on the desktop of KDE, with the style of the system, the
- * colour scheme of the user. */
+/* The colours of the window: the theme chosen for the light or the dark
+ * style, or what the system asks for: on the desktop of KDE the colour
+ * scheme of the user, elsewhere Breeze, light or dark. */
 void SancarGame::applyStyle ()
 {
-  QString style = this->style ();
-  bool dark = QGuiApplication::styleHints ()->colorScheme () == Qt::ColorScheme::Dark;
-  QString scheme;
+  QString id = colorTheme ();
 
-  if (style == QLatin1String ("light"))
-    dark = false;
-  else if (style == QLatin1String ("dark"))
-    dark = true;
-
-  if (style != QLatin1String ("system") || !inKdeSession ())
-    scheme = dark ? QStringLiteral ("BreezeDark") : QStringLiteral ("BreezeLight");
+  if (id == QLatin1String ("system") && !inKdeSession ())
+    id = QGuiApplication::styleHints ()->colorScheme () == Qt::ColorScheme::Dark
+         ? QStringLiteral ("dark") : QStringLiteral ("light");
 
   KColorSchemeManager::instance ()->setAutosaveChanges (false);
-  KColorSchemeManager::instance ()->activateSchemeId (scheme);
+  if (id == QLatin1String ("system") || !colorThemeApply (id))
+    KColorSchemeManager::instance ()->activateSchemeId (QString ());
   updateTheme ();
 }
 

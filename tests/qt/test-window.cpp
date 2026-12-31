@@ -199,7 +199,26 @@ private Q_SLOTS:
     QTRY_VERIFY (restart->isVisible ());
     QCOMPARE (w.findItem ("languageSetting")->property ("currentIndex").toInt (), 1);
 
+    /* a theme chosen on the tab of the dark ones colours the window, and
+     * is that of the dark style from then on */
+    QVERIFY (w.findItem ("settingsTabs")->setProperty ("currentIndex", 1));
+    QQuickItem *card = w.findItem ("theme-dracula");
+    QVERIFY (card != nullptr);
+    QTRY_VERIFY (card->isVisible () && card->width () > 0);
+    QVERIFY (QMetaObject::invokeMethod (card, "click"));
+    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dracula"));
+    QCOMPARE (w.game->style (), QStringLiteral ("dark"));
+    QCOMPARE (QGuiApplication::palette ().color (QPalette::Base), QColor (0x28, 0x2a, 0x36));
+    QVERIFY (card->property ("checked").toBool ());
+    QVERIFY (w.game->floorSource ().contains (QLatin1String ("default-dark")));
+    w.game->setStyle (QStringLiteral ("light"));
+    QCOMPARE (w.game->colorTheme (), QStringLiteral ("light"));
+    QVERIFY (!w.game->floorSource ().contains (QLatin1String ("default-dark")));
     w.game->setStyle (QStringLiteral ("dark"));
+    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dracula"));
+    QVERIFY (w.findItem ("settingsTabs")->setProperty ("currentIndex", 0));
+    QTRY_VERIFY (restart->isVisible ());
+
     w.game->setHighContrast (true);
     w.game->resetSettings ();
     QTRY_VERIFY (!restart->isVisible ());
@@ -208,6 +227,9 @@ private Q_SLOTS:
     QVERIFY (w.game->showActionText ());
     QVERIFY (!w.game->highContrast ());
     QCOMPARE (w.game->style (), QStringLiteral ("system"));
+    w.game->setStyle (QStringLiteral ("dark"));
+    QCOMPARE (w.game->colorTheme (), QStringLiteral ("dark"));
+    w.game->setStyle (QStringLiteral ("system"));
 
     w.key (Qt::Key_Left, Qt::AltModifier);
     QTRY_VERIFY (w.findItem ("settingsPage") == nullptr);

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 // The first entry of the main menu: round buttons to follow the style of
-// the system, or to be light or dark. The menu stays open, so that the
-// change is seen.
+// the system, or to be light or dark, with the theme of this kind chosen
+// last in the settings. The menu stays open, so that the change is seen.
 
 import QtQuick
 import QtQuick.Controls as Controls
@@ -27,11 +27,10 @@ Kirigami.Action {
             spacing: Math.min(Kirigami.Units.gridUnit, (item.width - 3 * item.buttonSize) / 4)
 
             Repeater {
-                // the colours are those of the lists of Breeze
                 model: [
-                    { style: "system", name: i18n("Follow System"), colors: ["#ffffff", "#141618"] },
-                    { style: "light", name: i18n("Light"), colors: ["#ffffff"] },
-                    { style: "dark", name: i18n("Dark"), colors: ["#141618"] }
+                    { style: "system", name: i18n("Follow System") },
+                    { style: "light", name: i18n("Light") },
+                    { style: "dark", name: i18n("Dark") }
                 ]
 
                 delegate: Controls.AbstractButton {
@@ -57,9 +56,12 @@ Kirigami.Action {
 
                     contentItem: Item {
                         Canvas {
+                            readonly property var colors: Game.stylePreviews[button.modelData.style]
+                                .map(preview => preview.background)
+
                             anchors.fill: parent
+                            onColorsChanged: requestPaint()
                             onPaint: {
-                                const colors = button.modelData.colors
                                 const context = getContext("2d")
                                 const middle = width / 2
                                 context.reset()

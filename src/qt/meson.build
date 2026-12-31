@@ -26,6 +26,8 @@ sancar_lib = static_library('sancar-app',
   [
     'application.cpp',
     'application.h',
+    'color-theme.cpp',
+    'color-theme.h',
     'language.cpp',
     'language.h',
     'sancar-game.cpp',

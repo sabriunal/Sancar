@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-31 11:31+0300\n"
+"POT-Creation-Date: 2026-12-31 11:38+0300\n"
 "PO-Revision-Date: 2026-12-17 23:45+0300\n"
 "Last-Translator: Sabri Ünal\n"
 "Language-Team: Turkish\n"
@@ -257,7 +257,7 @@ msgstr[0] "%s %s içinde oluşturuldu: %u puan kazanıldı"
 msgid "%s. A new best time!"
 msgstr "%s. Yeni en iyi süre!"
 
-#: src/qt/language.cpp:57 src/qt/qml/ThemeAction.qml:32
+#: src/qt/language.cpp:57 src/qt/qml/ThemeAction.qml:31
 msgid "Follow System"
 msgstr "Sistemi İzle"
 
@@ -335,24 +335,24 @@ msgstr "Görseller"
 msgid "Port to Qt and Kirigami"
 msgstr "Qt ve Kirigami'ye taşıma"
 
-#: src/qt/sancar-game.cpp:596 src/qt/sancar-game.cpp:1163
+#: src/qt/sancar-game.cpp:650 src/qt/sancar-game.cpp:1217
 #, c-format
 msgid "The last game ended with %u point."
 msgid_plural "The last game ended with %u points."
 msgstr[0] "Son oyun %u puanla bitti."
 
-#: src/qt/sancar-game.cpp:604
+#: src/qt/sancar-game.cpp:658
 msgid "Start a new game, or choose a level to practice."
 msgstr "Yeni bir oyun başlatın ya da alıştırma yapmak için bir seviye seçin."
 
 #. Translators: in the Select Level dialog; %u are numbers of levels
-#: src/qt/sancar-game.cpp:625
+#: src/qt/sancar-game.cpp:679
 #, c-format
 msgid "%u of %u level finished."
 msgid_plural "%u of %u levels finished."
 msgstr[0] "%u / %u seviye bitirildi."
 
-#: src/qt/sancar-game.cpp:629
+#: src/qt/sancar-game.cpp:683
 msgid ""
 "A level chosen here is played for practice and earns no points. The current "
 "game ends, and its score is kept."
@@ -360,20 +360,20 @@ msgstr ""
 "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz. Süren "
 "oyun biter ve skoru saklanır."
 
-#: src/qt/sancar-game.cpp:633
+#: src/qt/sancar-game.cpp:687
 msgid "A level chosen here is played for practice and earns no points."
 msgstr "Burada seçilen seviye alıştırma olarak oynanır ve puan kazandırmaz."
 
-#: src/qt/sancar-game.cpp:1137
+#: src/qt/sancar-game.cpp:1191
 #, c-format
 msgid "Your score is %u."
 msgstr "Skorunuz: %u."
 
-#: src/qt/sancar-game.cpp:1139
+#: src/qt/sancar-game.cpp:1193
 msgid "Congratulations! You have finished all Sancar levels."
 msgstr "Tebrikler! Sancar'ın bütün seviyelerini bitirdiniz."
 
-#: src/qt/sancar-game.cpp:1182
+#: src/qt/sancar-game.cpp:1236
 msgid "Time is up: this level earns no points"
 msgstr "Süre doldu: bu seviyeden puan kazanılmaz"
 
@@ -442,7 +442,7 @@ msgstr "_Skorlar"
 msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
-#: src/qt/qml/GamePage.qml:148 src/qt/qml/SettingsPage.qml:16
+#: src/qt/qml/GamePage.qml:148 src/qt/qml/SettingsPage.qml:18
 #: src/qt/qml/ShortcutsDialog.qml:46
 msgid "Settings"
 msgstr "Ayarlar"
@@ -503,11 +503,11 @@ msgstr "Oyuncu"
 msgid "Score"
 msgstr "Skor"
 
-#: src/qt/qml/SettingsPage.qml:23
+#: src/qt/qml/SettingsPage.qml:25
 msgid "Reset Settings"
 msgstr "Ayarları Sıfırla"
 
-#: src/qt/qml/SettingsPage.qml:24
+#: src/qt/qml/SettingsPage.qml:26
 msgid ""
 "Do you want to set all settings back to how they were at first, including "
 "the style and the language? The scores, the saved game and the finished "
@@ -516,19 +516,31 @@ msgstr ""
 "Görünüm ve dil dahil tüm ayarlar ilk hâline döndürülsün mü? Skorlar, kayıtlı "
 "oyun ve bitirilen seviyeler korunur."
 
-#: src/qt/qml/SettingsPage.qml:27
+#: src/qt/qml/SettingsPage.qml:29
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: src/qt/qml/SettingsPage.qml:48
+#: src/qt/qml/SettingsPage.qml:60 src/web/game.js:628
+msgid "General"
+msgstr "Genel"
+
+#: src/qt/qml/SettingsPage.qml:77
+msgid "Dark Themes"
+msgstr "Koyu Temalar"
+
+#: src/qt/qml/SettingsPage.qml:78
+msgid "Light Themes"
+msgstr "Açık Temalar"
+
+#: src/qt/qml/SettingsPage.qml:100
 msgid "Language"
 msgstr "Dil"
 
-#: src/qt/qml/SettingsPage.qml:60
+#: src/qt/qml/SettingsPage.qml:112
 msgid "Restart Now"
 msgstr "Şimdi Yeniden Başlat"
 
-#: src/qt/qml/SettingsPage.qml:61
+#: src/qt/qml/SettingsPage.qml:113
 msgid ""
 "The language changes when Sancar starts again. A game played for points is "
 "saved, and can be continued then."
@@ -536,27 +548,27 @@ msgstr ""
 "Dil, Sancar yeniden başlayınca değişir. Puan için oynanan oyun kaydedilir ve "
 "sonra sürdürülebilir."
 
-#: src/qt/qml/SettingsPage.qml:68
+#: src/qt/qml/SettingsPage.qml:121
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: src/qt/qml/SettingsPage.qml:76
+#: src/qt/qml/SettingsPage.qml:130
 msgid "Show text beside the icons"
 msgstr "Simgelerin yanında metin göster"
 
-#: src/qt/qml/SettingsPage.qml:77
+#: src/qt/qml/SettingsPage.qml:131
 msgid "For the buttons of the tool bar"
 msgstr "Araç çubuğundaki düğmeler için"
 
-#: src/qt/qml/SettingsPage.qml:85
+#: src/qt/qml/SettingsPage.qml:139
 msgid "High Contrast"
 msgstr "Yüksek Karşıtlık"
 
-#: src/qt/qml/SettingsPage.qml:86
+#: src/qt/qml/SettingsPage.qml:140
 msgid "For the board"
 msgstr "Oyun tahtası için"
 
-#: src/qt/qml/SettingsPage.qml:98
+#: src/qt/qml/SettingsPage.qml:153
 msgid "Reset Settings…"
 msgstr "Ayarları Sıfırla…"
 
@@ -692,11 +704,11 @@ msgstr ""
 "Atomlarını iterek molekülü kurun. Bir atom, bir duvara ya da başka bir atoma "
 "çarpana kadar kayar."
 
-#: src/qt/qml/ThemeAction.qml:33 src/web/game.js:656
+#: src/qt/qml/ThemeAction.qml:32 src/web/game.js:656
 msgid "Light"
 msgstr "Açık"
 
-#: src/qt/qml/ThemeAction.qml:34 src/web/game.js:656
+#: src/qt/qml/ThemeAction.qml:33 src/web/game.js:656
 msgid "Dark"
 msgstr "Koyu"
 
@@ -751,10 +763,6 @@ msgstr "Bir atomu seç ya da bırak"
 #: src/web/game.js:627
 msgid "Release the selected atom"
 msgstr "Seçili atomu bırak"
-
-#: src/web/game.js:628
-msgid "General"
-msgstr "Genel"
 
 #: src/web/game.js:629
 msgid "Toggle fullscreen"

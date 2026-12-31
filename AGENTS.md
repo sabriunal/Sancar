@@ -55,7 +55,7 @@ meson test -C _build
 
 It needs GLib ≥ 2.80, Qt ≥ 6.10 (Core, Gui, Widgets, Qml, Quick,
 QuickControls2 and Svg, and Test for its tests), and from KDE Frameworks
-KI18n, KCoreAddons and KColorScheme ≥ 6.19; Kirigami and Kirigami Addons
+KI18n, KConfig, KCoreAddons and KColorScheme ≥ 6.19; Kirigami and Kirigami Addons
 are needed to run it. It is drawn with the style of the KDE desktop
 (`org.kde.desktop`), unless `QT_QUICK_CONTROLS_STYLE` chooses another.
 
@@ -101,6 +101,7 @@ prefix `Sancar`.
 | `src/qt/main.cpp` | Starts the application: its translations, the About data and the QML engine |
 | `src/qt/application.cpp` | Sets up the translations of the QML, the style of the controls, and the game and the images of the theme for the QML engine, for the application and its tests |
 | `src/qt/sancar-game.cpp` | `SancarGame`: the game for the QML, and its view: the level, the atoms and their moves, the clock, the appearance, the scores and the size of the window |
+| `src/qt/color-theme.cpp` | The colour themes of the window, the same as in Çivi and Çakı; change them there too |
 | `src/qt/language.cpp` | The language chosen in the settings: set before Qt starts, so a change of it starts the application again |
 | `src/qt/view-bridge.c` | `SancarViewBridge`: a GObject that implements `AtomixGameView` and passes the calls of the game to `SancarGame` |
 | `src/qt/core.h` | The headers of the core, for C++ |
@@ -108,24 +109,28 @@ prefix `Sancar`.
 | `src/qt/qml/Main.qml`, `src/qt/qml/GamePage.qml` | The window and its page: the main menu and its shortcuts, the start card, the board, and the sidebar or the panel of the statistics |
 | `src/qt/qml/Board.qml`, `src/qt/qml/GoalView.qml`, `src/qt/qml/StatsCard.qml` | The board, with its moves, the selector and the celebration; the molecule preview; the statistics of the game |
 | `src/qt/qml/StartCard.qml`, `src/qt/qml/LevelsPage.qml` | The card shown while no game is played, with the saved game; the level list |
-| `src/qt/qml/SettingsPage.qml`, `src/qt/qml/ThemeAction.qml` | The settings; the buttons of the style at the top of the main menu |
+| `src/qt/qml/SettingsPage.qml`, `src/qt/qml/ThemeCard.qml`, `src/qt/qml/ThemeAction.qml` | The settings, with a card for each colour theme; the buttons of the style at the top of the main menu |
 | `src/qt/qml/ScoresDialog.qml`, `src/qt/qml/ShortcutsDialog.qml` | The best scores and the keyboard shortcuts; the About page is that of Kirigami Addons |
 
 Its desktop file, metainfo, icons and settings schema are in `data/`. The
 QML is built into the program from `src/qt/sancar.qrc`.
 
 The main menu and the settings are made as those of Çivi and Çakı, by the
-same author: the style is chosen with the round buttons at the top of the
-menu only, and the menu shows no shortcuts, so its actions have theirs in
-a `Shortcut` in `GamePage.qml`; each is listed in `ShortcutsDialog.qml`. A
-new setting also goes into `SancarGame::resetSettings`. The Flatpak has
-all the translations in it (`separate-locales: false`), since the language
-can be chosen.
+same author. The style, that of the system, light or dark, is chosen with
+the round buttons at the top of the menu only, and the colour themes on
+two tabs of the settings. The menu shows no shortcuts, so its actions have
+theirs in a `Shortcut` in `GamePage.qml`; each is listed in
+`ShortcutsDialog.qml`. A new setting also goes into
+`SancarGame::resetSettings`. The Flatpak has all the translations in it
+(`separate-locales: false`), since the language can be chosen.
 
-The style of its window is a Breeze colour scheme, light or dark, set
-with KColorScheme; on the desktop of KDE, while the style of the system
-is chosen, it is the user's own colour scheme. High contrast changes
-only the board, since Breeze has no colour scheme with high contrast.
+The setting `style` is that of the system, light or dark; `light-theme`
+and `dark-theme` tell which colour theme each of the two has, Breeze or
+another one. The colours of a theme are written into a colour scheme of KDE
+in the cache, made from that of Breeze. With the style of the system, the
+window has the user's own colour scheme on the desktop of KDE, and Breeze
+elsewhere. The board only follows whether the window is light or dark, and
+high contrast changes only the board.
 
 ### The game in the browser
 

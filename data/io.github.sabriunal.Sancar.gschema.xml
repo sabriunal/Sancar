@@ -43,6 +43,16 @@
       <summary>Style</summary>
       <description>Whether the window and the board are light or dark: “system” follows the style of the system, “light” and “dark” choose one.</description>
     </key>
+    <key name="light-theme" type="s">
+      <default>'light'</default>
+      <summary>Light theme</summary>
+      <description>The colour theme of the window while the light style is chosen: “light” for Breeze, or the name of another one.</description>
+    </key>
+    <key name="dark-theme" type="s">
+      <default>'dark'</default>
+      <summary>Dark theme</summary>
+      <description>The colour theme of the window while the dark style is chosen: “dark” for Breeze, or the name of another one.</description>
+    </key>
     <key name="high-contrast" type="b">
       <default>false</default>
       <summary>High contrast</summary>
