@@ -7,15 +7,16 @@ import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import org.kde.kirigamiaddons.formcard as FormCard
 import io.github.sabriunal.Sancar
 
-Kirigami.Dialog {
-    id: dialog
+FormCard.FormCardPage {
+    id: page
+
+    // the window the page is shown in
+    readonly property Window dialog: Window.window
 
     title: i18n("_Keyboard Shortcuts").replace("_", "")
-    preferredWidth: Kirigami.Units.gridUnit * 28
-    padding: Kirigami.Units.largeSpacing
-    standardButtons: Kirigami.Dialog.Close
 
     readonly property var sections: [
         {
@@ -52,63 +53,33 @@ Kirigami.Dialog {
         }
     ]
 
-    ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
+    Repeater {
+        model: page.sections
 
-        Repeater {
-            model: dialog.sections
+        delegate: ColumnLayout {
+            id: section
 
-            delegate: ColumnLayout {
-                id: section
+            required property var modelData
 
-                required property var modelData
+            Layout.fillWidth: true
+            spacing: 0
 
-                Layout.fillWidth: true
-                spacing: Kirigami.Units.smallSpacing
-
-                Kirigami.Heading {
-                    level: 4
-                    text: section.modelData.title
-                }
-
+            FormCard.FormHeader {
+                title: section.modelData.title
+            }
+            FormCard.FormCard {
                 Repeater {
                     model: section.modelData.shortcuts
 
-                    delegate: RowLayout {
+                    delegate: FormCard.FormTextDelegate {
                         id: shortcut
 
                         required property var modelData
 
-                        Layout.fillWidth: true
-                        spacing: Kirigami.Units.largeSpacing
-
-                        Controls.Label {
-                            Layout.fillWidth: true
-                            text: shortcut.modelData[0]
-                            wrapMode: Text.Wrap
-                        }
-
-                        Repeater {
-                            model: shortcut.modelData[1]
-
-                            delegate: Rectangle {
-                                id: key
-
-                                required property string modelData
-
-                                implicitWidth: keyLabel.implicitWidth + Kirigami.Units.largeSpacing
-                                implicitHeight: keyLabel.implicitHeight + Kirigami.Units.smallSpacing
-                                radius: Kirigami.Units.cornerRadius
-                                color: Kirigami.Theme.alternateBackgroundColor
-                                border.color: Kirigami.ColorUtils.linearInterpolation(
-                                    Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.2)
-
-                                Controls.Label {
-                                    id: keyLabel
-                                    anchors.centerIn: parent
-                                    text: Game.keyText(key.modelData)
-                                }
-                            }
+                        text: modelData[0]
+                        trailing: Controls.Label {
+                            text: shortcut.modelData[1].map(keys => Game.keyText(keys)).join(" / ")
+                            color: Kirigami.Theme.disabledTextColor
                         }
                     }
                 }

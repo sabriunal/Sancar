@@ -280,17 +280,31 @@ private Q_SLOTS:
     QTRY_VERIFY (w.findItem ("levelsPage") == nullptr);
   }
 
-  /* Ctrl+? shows the keyboard shortcuts, and Escape closes them */
-  void shortcutsDialog ()
+  /* the keyboard shortcuts and About have a window of their own each,
+   * which Escape closes */
+  void dialogs_data ()
   {
-    QObject *dialog = w.find ("shortcutsDialog");
+    QTest::addColumn<QKeySequence> ("keys");
+    QTest::addColumn<QByteArray> ("page");
+    QTest::newRow ("shortcuts") << QKeySequence (Qt::CTRL | Qt::SHIFT | Qt::Key_Slash) << QByteArray ("shortcutsPage");
+    QTest::newRow ("about") << QKeySequence (Qt::SHIFT | Qt::Key_F1) << QByteArray ("aboutPage");
+  }
 
-    QVERIFY (dialog != nullptr);
-    w.key (Qt::Key_Slash, Qt::ControlModifier | Qt::ShiftModifier);
-    QTRY_VERIFY (dialog->property ("opened").toBool ());
+  void dialogs ()
+  {
+    QFETCH (QKeySequence, keys);
+    QFETCH (QByteArray, page);
 
-    w.key (Qt::Key_Escape);
-    QTRY_VERIFY (!dialog->property ("visible").toBool ());
+    QTest::keySequence (w.window, keys);
+    QTRY_VERIFY (findInWindows (page.constData ()) != nullptr);
+    QQuickWindow *dialog = findInWindows (page.constData ())->window ();
+    QVERIFY (dialog != w.window);
+    QVERIFY (QTest::qWaitForWindowActive (dialog));
+
+    QTest::keyClick (dialog, Qt::Key_Escape);
+    QTRY_VERIFY (findInWindows (page.constData ()) == nullptr);
+    w.window->requestActivate ();
+    QVERIFY (QTest::qWaitForWindowActive (w.window));
   }
 
   /* Ctrl+W closes the window, as Ctrl+Q does; the last test, since the

@@ -10,6 +10,6 @@
     <file alias="LevelsPage.qml">qml/LevelsPage.qml</file>
     <file alias="ScoresDialog.qml">qml/ScoresDialog.qml</file>
     <file alias="SettingsPage.qml">qml/SettingsPage.qml</file>
-    <file alias="ShortcutsDialog.qml">qml/ShortcutsDialog.qml</file>
+    <file alias="ShortcutsPage.qml">qml/ShortcutsPage.qml</file>
   </qresource>
 </RCC>

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sancar\n"
 "Report-Msgid-Bugs-To: https://github.com/sabriunal/Sancar/issues\n"
-"POT-Creation-Date: 2026-12-31 12:25+0300\n"
+"POT-Creation-Date: 2026-12-31 12:29+0300\n"
 "PO-Revision-Date: 2026-12-17 23:45+0300\n"
 "Last-Translator: Sabri Ünal\n"
 "Language-Team: Turkish\n"
@@ -435,7 +435,7 @@ msgstr "Seviye Seç…"
 msgid "Reset Level"
 msgstr "Seviyeyi Baştan Başlat"
 
-#: src/qt/qml/GamePage.qml:132 src/qt/qml/Main.qml:131
+#: src/qt/qml/GamePage.qml:132 src/qt/qml/Main.qml:147
 msgid "_Scores"
 msgstr "_Skorlar"
 
@@ -444,11 +444,11 @@ msgid "_Fullscreen"
 msgstr "_Tam Ekran"
 
 #: src/qt/qml/GamePage.qml:151 src/qt/qml/SettingsPage.qml:22
-#: src/qt/qml/ShortcutsDialog.qml:46
+#: src/qt/qml/ShortcutsPage.qml:47
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/qt/qml/GamePage.qml:156 src/qt/qml/ShortcutsDialog.qml:15
+#: src/qt/qml/GamePage.qml:156 src/qt/qml/ShortcutsPage.qml:19
 msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
@@ -565,97 +565,97 @@ msgstr "Oyun tahtası için"
 msgid "Reset Settings…"
 msgstr "Ayarları Sıfırla…"
 
-#: src/qt/qml/ShortcutsDialog.qml:22
+#: src/qt/qml/ShortcutsPage.qml:23
 msgctxt "shortcut window"
 msgid "Game"
 msgstr "Oyun"
 
-#: src/qt/qml/ShortcutsDialog.qml:24
+#: src/qt/qml/ShortcutsPage.qml:25
 msgctxt "shortcut window"
 msgid "New game"
 msgstr "Yeni oyun"
 
-#: src/qt/qml/ShortcutsDialog.qml:25
+#: src/qt/qml/ShortcutsPage.qml:26
 msgctxt "shortcut window"
 msgid "Pause or continue the game"
 msgstr "Oyunu duraklat ya da sürdür"
 
-#: src/qt/qml/ShortcutsDialog.qml:26
+#: src/qt/qml/ShortcutsPage.qml:27
 msgctxt "shortcut window"
 msgid "Select level"
 msgstr "Seviye seç"
 
-#: src/qt/qml/ShortcutsDialog.qml:27
+#: src/qt/qml/ShortcutsPage.qml:28
 msgctxt "shortcut window"
 msgid "Undo move"
 msgstr "Hamleyi geri al"
 
-#: src/qt/qml/ShortcutsDialog.qml:28
+#: src/qt/qml/ShortcutsPage.qml:29
 msgctxt "shortcut window"
 msgid "Redo move"
 msgstr "Hamleyi yinele"
 
-#: src/qt/qml/ShortcutsDialog.qml:29
+#: src/qt/qml/ShortcutsPage.qml:30
 msgctxt "shortcut window"
 msgid "Show or hide the statistics"
 msgstr "İstatistikleri göster ya da gizle"
 
-#: src/qt/qml/ShortcutsDialog.qml:33
+#: src/qt/qml/ShortcutsPage.qml:34
 msgctxt "shortcut window"
 msgid "Play with keyboard"
 msgstr "Klavyeyle oynama"
 
-#: src/qt/qml/ShortcutsDialog.qml:35
+#: src/qt/qml/ShortcutsPage.qml:36
 msgctxt "shortcut window"
 msgid "Move the cursor or the selected atom"
 msgstr "İmleci ya da seçili atomu taşı"
 
-#: src/qt/qml/ShortcutsDialog.qml:36
+#: src/qt/qml/ShortcutsPage.qml:37
 msgctxt "shortcut window"
 msgid "Go to the next or the previous atom"
 msgstr "Sonraki ya da önceki atoma geç"
 
-#: src/qt/qml/ShortcutsDialog.qml:37
+#: src/qt/qml/ShortcutsPage.qml:38
 msgctxt "shortcut window"
 msgid "Select or release an atom"
 msgstr "Bir atomu seç ya da bırak"
 
-#: src/qt/qml/ShortcutsDialog.qml:38
+#: src/qt/qml/ShortcutsPage.qml:39
 msgctxt "shortcut window"
 msgid "Release the selected atom"
 msgstr "Seçili atomu bırak"
 
-#: src/qt/qml/ShortcutsDialog.qml:42
+#: src/qt/qml/ShortcutsPage.qml:43
 msgctxt "shortcut window"
 msgid "General"
 msgstr "Genel"
 
-#: src/qt/qml/ShortcutsDialog.qml:44
+#: src/qt/qml/ShortcutsPage.qml:45
 msgctxt "shortcut window"
 msgid "Toggle main menu"
 msgstr "Ana menüyü aç ya da kapat"
 
-#: src/qt/qml/ShortcutsDialog.qml:45
+#: src/qt/qml/ShortcutsPage.qml:46
 msgctxt "shortcut window"
 msgid "Toggle fullscreen"
 msgstr "Tam ekrana geç ya da çık"
 
-#: src/qt/qml/ShortcutsDialog.qml:47
+#: src/qt/qml/ShortcutsPage.qml:48
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Klavye kısayolları"
 
-#: src/qt/qml/ShortcutsDialog.qml:48
+#: src/qt/qml/ShortcutsPage.qml:49
 msgctxt "shortcut window"
 msgid "About"
 msgstr "Hakkında"
 
-#: src/qt/qml/ShortcutsDialog.qml:49
+#: src/qt/qml/ShortcutsPage.qml:50
 msgctxt "shortcut window"
 msgid "Close window"
 msgstr "Pencereyi kapat"
 
-#: src/qt/qml/ShortcutsDialog.qml:50
+#: src/qt/qml/ShortcutsPage.qml:51
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Çık"

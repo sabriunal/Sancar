@@ -58,7 +58,13 @@ Kirigami.ApplicationWindow {
 
     Component {
         id: aboutPage
-        FormCard.AboutPage {}
+        FormCard.AboutPage {
+            // the window the page is shown in
+            readonly property Window dialog: Window.window
+
+            // for the tests
+            objectName: "aboutPage"
+        }
     }
 
     Component {
@@ -75,10 +81,12 @@ Kirigami.ApplicationWindow {
         objectName: "scoresDialog"
     }
 
-    ShortcutsDialog {
-        id: shortcutsDialog
-        // for the tests
-        objectName: "shortcutsDialog"
+    Component {
+        id: shortcutsPage
+        ShortcutsPage {
+            // for the tests
+            objectName: "shortcutsPage"
+        }
     }
 
     function showLevels() {
@@ -87,18 +95,21 @@ Kirigami.ApplicationWindow {
     }
 
     function showAbout() {
-        if (pageStack.layers.depth === 1)
-            pageStack.layers.push(aboutPage)
+        openDialog(aboutPage, 32)
     }
 
-    // in a window of their own, over this one
     function showSettings() {
+        openDialog(settingsPage, 36, 34)
+    }
+
+    // shows a page in a window of its own, over this one
+    function openDialog(component, height, width = 30) {
         // a finished page: Kirigami would create it outside of any window,
         // which Qt warns about
-        const page = settingsPage.createObject(pageStack)
+        const page = component.createObject(pageStack)
         pageStack.pushDialogLayer(page, {}, {
-            width: Kirigami.Units.gridUnit * 34,
-            height: Kirigami.Units.gridUnit * 36
+            width: Kirigami.Units.gridUnit * width,
+            height: Kirigami.Units.gridUnit * height
         })
         page.dialog.closing.connect(() => {
             page.destroy(1000)
@@ -111,7 +122,7 @@ Kirigami.ApplicationWindow {
     }
 
     function showShortcuts() {
-        shortcutsDialog.open()
+        openDialog(shortcutsPage, 40)
     }
 
     function toggleFullScreen() {

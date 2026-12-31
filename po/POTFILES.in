@@ -28,7 +28,7 @@ src/qt/qml/LevelsPage.qml
 src/qt/qml/Main.qml
 src/qt/qml/ScoresDialog.qml
 src/qt/qml/SettingsPage.qml
-src/qt/qml/ShortcutsDialog.qml
+src/qt/qml/ShortcutsPage.qml
 src/qt/qml/StatsCard.qml
 src/qt/qml/StartCard.qml
 src/web/game.js

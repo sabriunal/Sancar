@@ -16,6 +16,7 @@ Changes
   (io.github.sabriunal.Sancar), and takes the place of the one made with
   GTK 4 and libadwaita, which is removed, since GNOME Atomix itself uses
   GTK 4 now
+- The keyboard shortcuts and About have a window of their own
 - The main menu has a button of its own, and the style of the window,
   that of the system, light or dark, is chosen at its top
 - Whoever has io.github.sabriunal.Sancar gets the new interface with the
