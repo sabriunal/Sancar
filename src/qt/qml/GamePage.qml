@@ -380,12 +380,16 @@ Kirigami.Page {
         }
     }
 
-    // the board keeps the keys when a game starts or continues
+    // the board keeps the keys when a game starts or continues, and after a
+    // window over this one
+    function focusBoard() {
+        if (Game.running && !Game.paused)
+            board.forceActiveFocus()
+    }
     Connections {
         target: Game
         function onChanged() {
-            if (Game.running && !Game.paused)
-                board.forceActiveFocus()
+            page.focusBoard()
         }
     }
 }

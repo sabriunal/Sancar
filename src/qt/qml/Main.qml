@@ -18,7 +18,9 @@ Kirigami.ApplicationWindow {
     minimumWidth: 360
     minimumHeight: 294
 
-    pageStack.initialPage: GamePage {}
+    pageStack.initialPage: GamePage {
+        id: gamePage
+    }
     pageStack.globalToolBar.style: Kirigami.ApplicationHeaderStyle.ToolBar
     pageStack.globalToolBar.showNavigationButtons: Kirigami.ApplicationHeaderStyle.ShowBackButton
 
@@ -89,9 +91,19 @@ Kirigami.ApplicationWindow {
             pageStack.layers.push(aboutPage)
     }
 
+    // in a window of their own, over this one
     function showSettings() {
-        if (pageStack.layers.depth === 1)
-            pageStack.layers.push(settingsPage)
+        // a finished page: Kirigami would create it outside of any window,
+        // which Qt warns about
+        const page = settingsPage.createObject(pageStack)
+        pageStack.pushDialogLayer(page, {}, {
+            width: Kirigami.Units.gridUnit * 34,
+            height: Kirigami.Units.gridUnit * 36
+        })
+        page.dialog.closing.connect(() => {
+            page.destroy(1000)
+            gamePage.focusBoard()
+        })
     }
 
     function showScores() {

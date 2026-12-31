@@ -47,6 +47,16 @@ class WindowTest : public QObject
     return nullptr;
   }
 
+  /* the item of a dialog that has a window of its own */
+  static QQuickItem *findInWindows (const char *name)
+  {
+    for (QWindow *window : QGuiApplication::topLevelWindows ())
+      if (auto *quick = qobject_cast<QQuickWindow *> (window); quick != nullptr && quick->isVisible ())
+        if (QQuickItem *found = TestWindow::findItem (quick->contentItem (), QLatin1String (name)))
+          return found;
+    return nullptr;
+  }
+
   QObject *findObject (const char *name) const
   {
     return findObject (w.window, QLatin1String (name));
@@ -175,16 +185,21 @@ private Q_SLOTS:
     QTRY_VERIFY (w.game->running () && !w.game->practice ());
   }
 
-  /* Ctrl+, shows the settings, which are changed there and reset */
+  /* Ctrl+, shows the settings in a window, which are changed there and reset */
   void settings ()
   {
     QObject *button = nullptr;
 
     w.key (Qt::Key_Comma, Qt::ControlModifier);
-    QTRY_VERIFY (w.findItem ("settingsPage") != nullptr);
+    QTRY_VERIFY (findInWindows ("settingsPage") != nullptr);
+    /* in a window of their own */
+    QQuickWindow *dialog = findInWindows ("settingsPage")->window ();
+    QVERIFY (dialog != w.window);
+    QCOMPARE (dialog->transientParent (), w.window);
+    QVERIFY (QTest::qWaitForWindowActive (dialog));
 
     QVERIFY (w.game->showActionText ());
-    button = w.findItem ("actionTextSetting");
+    button = findInWindows ("actionTextSetting");
     QVERIFY (button != nullptr);
     QVERIFY (button->property ("checked").toBool ());
     QVERIFY (QMetaObject::invokeMethod (button, "toggle"));
@@ -192,17 +207,17 @@ private Q_SLOTS:
     QTRY_VERIFY (!w.game->showActionText ());
 
     /* the restart is offered once another language is chosen */
-    QQuickItem *restart = w.findItem ("restartButton");
+    QQuickItem *restart = findInWindows ("restartButton");
     QVERIFY (restart != nullptr);
     QVERIFY (!restart->isVisible ());
     w.game->setLanguage (QStringLiteral ("en"));
     QTRY_VERIFY (restart->isVisible ());
-    QCOMPARE (w.findItem ("languageSetting")->property ("currentIndex").toInt (), 1);
+    QCOMPARE (findInWindows ("languageSetting")->property ("currentIndex").toInt (), 1);
 
     /* a theme chosen on the tab of the dark ones colours the window, and
      * is that of the dark style from then on */
-    QVERIFY (w.findItem ("settingsTabs")->setProperty ("currentIndex", 1));
-    QQuickItem *card = w.findItem ("theme-dracula");
+    QVERIFY (findInWindows ("settingsTabs")->setProperty ("currentIndex", 1));
+    QQuickItem *card = findInWindows ("theme-dracula");
     QVERIFY (card != nullptr);
     QTRY_VERIFY (card->isVisible () && card->width () > 0);
     QVERIFY (QMetaObject::invokeMethod (card, "click"));
@@ -216,13 +231,13 @@ private Q_SLOTS:
     QVERIFY (!w.game->floorSource ().contains (QLatin1String ("default-dark")));
     w.game->themes ()->setMode (QStringLiteral ("dark"));
     QCOMPARE (w.game->themes ()->current (), QStringLiteral ("dracula"));
-    QVERIFY (w.findItem ("settingsTabs")->setProperty ("currentIndex", 0));
+    QVERIFY (findInWindows ("settingsTabs")->setProperty ("currentIndex", 0));
     QTRY_VERIFY (restart->isVisible ());
 
     w.game->setHighContrast (true);
     w.game->resetSettings ();
     QTRY_VERIFY (!restart->isVisible ());
-    QCOMPARE (w.findItem ("languageSetting")->property ("currentIndex").toInt (), 0);
+    QCOMPARE (findInWindows ("languageSetting")->property ("currentIndex").toInt (), 0);
     QVERIFY (button->property ("checked").toBool ());
     QVERIFY (w.game->showActionText ());
     QVERIFY (!w.game->highContrast ());
@@ -231,8 +246,13 @@ private Q_SLOTS:
     QCOMPARE (w.game->themes ()->current (), QStringLiteral ("dark"));
     w.game->themes ()->setMode (QStringLiteral ("system"));
 
-    w.key (Qt::Key_Left, Qt::AltModifier);
-    QTRY_VERIFY (w.findItem ("settingsPage") == nullptr);
+    QTest::keyClick (dialog, Qt::Key_Escape);
+    QTRY_VERIFY (findInWindows ("settingsPage") == nullptr);
+    /* what a window manager does by itself: the game has the keys again */
+    w.window->requestActivate ();
+    QVERIFY (QTest::qWaitForWindowActive (w.window));
+    QVERIFY (w.game->running ());
+    QTRY_VERIFY (w.board ()->hasActiveFocus ());
   }
 
   /* Ctrl+L shows the level list, and the level chosen in it is played

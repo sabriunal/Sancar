@@ -132,7 +132,7 @@ QML is built into the program from `src/qt/sancar.qrc`.
 The main menu and the settings are made as those of Çivi and Çakı, by the
 same author. The style, that of the system, light or dark, is chosen with
 the round buttons at the top of the menu only, and the colour themes on
-two tabs of the settings. The menu shows no shortcuts, so its actions have
+two tabs of the settings, which have a window of their own. The menu shows no shortcuts, so its actions have
 theirs in a `Shortcut` in `GamePage.qml`; each is listed in
 `ShortcutsDialog.qml`. A new setting also goes into
 `SancarGame::resetSettings`. The Flatpak has all the translations in it

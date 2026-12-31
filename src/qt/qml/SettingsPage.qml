@@ -16,6 +16,9 @@ import io.github.sabriunal.civit
 FormCard.FormCardPage {
     id: page
 
+    // the window the page is shown in
+    readonly property Window dialog: Window.window
+
     title: i18n("Settings")
 
     data: Kirigami.PromptDialog {
@@ -23,6 +26,8 @@ FormCard.FormCardPage {
 
         // for the tests
         objectName: "resetDialog"
+        // over the settings; Kirigami would show it in the main window
+        parent: page.Controls.Overlay.overlay
         title: i18n("Reset Settings")
         subtitle: i18n("Do you want to set all settings back to how they were at first, including the style and the language? The scores, the saved game and the finished levels stay.")
         standardButtons: Kirigami.Dialog.Cancel
