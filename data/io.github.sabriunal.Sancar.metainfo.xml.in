@@ -30,38 +30,43 @@
       repair their DNA.
     </p>
     <p>
-      Sancar is a fork of GNOME Atomix, ported to GTK 4 and libadwaita.
-      It can be played with an interface made with Qt and Kirigami as well.
+      Sancar is a fork of GNOME Atomix, with an interface made with Qt and Kirigami.
       It is not an official GNOME application.
     </p>
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_desktop-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/desktop-light.png</image>
       <caption>Building a molecule of methanol</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_desktop-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/desktop-dark.png</image>
       <caption>The game with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_desktop-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/desktop-high-contrast.png</image>
       <caption>The game with high contrast</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_mobile-light.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/mobile-light.png</image>
       <caption>The game on a phone</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_mobile-dark.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/mobile-dark.png</image>
       <caption>The game on a phone, with the dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/gtk_mobile-high-contrast.png</image>
+      <image>https://raw.githubusercontent.com/sabriunal/Sancar/@VERSION@/data/screenshots/mobile-high-contrast.png</image>
       <caption>The game on a phone, with high contrast</caption>
     </screenshot>
   </screenshots>
   <launchable type="desktop-id">io.github.sabriunal.Sancar.desktop</launchable>
+  <provides>
+    <binary>sancar</binary>
+  </provides>
+  <replaces>
+    <id>io.github.sabriunal.Sancar-qt</id>
+  </replaces>
   <developer id="io.github.sabriunal">
     <name translate="no">Sabri Ünal</name>
   </developer>

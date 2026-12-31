@@ -10,5 +10,4 @@ Type=Application
 Categories=Game;LogicGame;
 # Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 Keywords=game;logic;puzzle;atoms;molecules;chemistry;science;sliding;sokoban;atomix;aziz;sancar;
-DBusActivatable=true
 X-Purism-FormFactor=Workstation;Mobile;

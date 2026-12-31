@@ -13,9 +13,8 @@ import io.github.sabriunal.Sancar
 Kirigami.Page {
     id: page
 
-    // The layouts of the GTK application, at the same widths: on a wide
-    // window the statistics and the molecule are in a sidebar beside the
-    // board. On a narrower one the molecule is beside the board, or below
+    // The layouts at the widths of the window: on a wide window the
+    // statistics and the molecule are in a sidebar beside the board. On a narrower one the molecule is beside the board, or below
     // it once the window is a little taller than wide, and the statistics
     // are in a panel shown with a button of the tool bar.
     readonly property real windowWidth: applicationWindow().width
@@ -29,12 +28,12 @@ Kirigami.Page {
     title: Game.running ? Game.levelName : i18n("Sancar")
     padding: 0
 
-    // the labels of the GTK application, with "_" before the mnemonic
+    // the labels of the translations, with "_" before the mnemonic
     function mnemonic(text) {
         return text.replace("_", "&")
     }
 
-    // the actions in the order of the main menu of the GTK application;
+    // the actions in the order of the main menu;
     // those of the moves are buttons of the tool bar too. They are
     // disabled, not hidden, while no game is played. There are no
     // separators: the menu does not show them, and the tool bar would
@@ -104,7 +103,7 @@ Kirigami.Page {
         Kirigami.Action {
             text: i18n("Redo Move")
             icon.name: "edit-redo"
-            // as the GTK application, whatever the platform takes for redo
+            // the same everywhere, whatever the platform takes for redo
             shortcut: "Ctrl+Shift+Z"
             displayHint: Kirigami.DisplayHint.IconOnly
             enabled: Game.running && Game.canRedo && !Game.paused
@@ -205,7 +204,7 @@ Kirigami.Page {
         sequence: "Ctrl+W"
         onActivated: applicationWindow().close()
     }
-    // F10 opens the main menu, as in the GTK application: that of the
+    // F10 opens the main menu: that of the
     // overflow button of the tool bar, which Kirigami makes
     Shortcut {
         sequence: "F10"

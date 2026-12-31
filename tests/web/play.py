@@ -420,7 +420,7 @@ class Player:
         texts = b.js("""return [document.title, document.querySelector(".copy").textContent,
             ...[...document.querySelectorAll("meta[name=description], .shot img, svg[aria-label]")]
               .map(e => e.content ?? e.alt ?? e.getAttribute("aria-label"))]""")
-        assert len(texts) == 6 and 'undefined' not in texts and texts[1] == 'Kopyala', texts
+        assert len(texts) == 5 and 'undefined' not in texts and texts[1] == 'Kopyala', texts
         self.shot('page-tr')
         b.resize(500, 860)
         assert b.js('return document.documentElement.scrollWidth <= innerWidth')

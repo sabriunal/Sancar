@@ -1,7 +1,7 @@
 // Sancar -- a puzzle game about atoms and molecules.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// The keyboard shortcuts, as in the dialog of the GTK application.
+// The keyboard shortcuts.
 
 import QtQuick
 import QtQuick.Controls as Controls

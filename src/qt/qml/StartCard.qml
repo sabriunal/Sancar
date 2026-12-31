@@ -1,8 +1,7 @@
 // Sancar -- a puzzle game about atoms and molecules.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// What can be done while no game is played, as on the start screen of the
-// GTK application: continue the saved game, or start a new one. A level
+// What can be done while no game is played: continue the saved game, or start a new one. A level
 // to practice is chosen from the main menu.
 
 import QtQuick

@@ -22,7 +22,7 @@ const store = {
   },
 };
 
-// ---- the texts, with the translations of both applications
+// ---- the texts, with the translations of the application
 
 // the page of Sancar, data/flatpak/index.html.in, keeps the same choice
 let language = store.get("language", null) ?? (navigator.language.startsWith("tr") ? "tr" : "en");
@@ -414,7 +414,7 @@ document.addEventListener("keydown", event => {
     key === "y" || event.shiftKey ? redo() : undo();
     return;
   }
-  // those of the applications with Ctrl are often those of the browser
+  // those of the application with Ctrl are often those of the browser
   const action = {
     n: () => { if (mode === null) newGame(); }, p: togglePause, l: () => { if (!paused) showLevels(); },
     f: toggleFullscreen, "?": showShortcuts,

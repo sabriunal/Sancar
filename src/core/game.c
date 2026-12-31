@@ -813,7 +813,7 @@ static gchar *duration_text (gint seconds)
   return g_strdup_printf (C_("duration", "%s %s"), min_text, sec_text);
 }
 
-/* What is told when a level is finished, as both applications tell it:
+/* What is told when a level is finished:
  * the molecule, the time it took in words, the points it earned in a
  * scored game, and whether it was its best time. */
 gchar *atomix_game_level_finished_text (const gchar *name, gint seconds, guint points,

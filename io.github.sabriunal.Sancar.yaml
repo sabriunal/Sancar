@@ -1,7 +1,7 @@
 app-id: io.github.sabriunal.Sancar
-runtime: org.gnome.Platform
-runtime-version: '51'
-sdk: org.gnome.Sdk
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
 command: sancar
 finish-args:
   - --share=ipc
@@ -13,8 +13,6 @@ modules:
     buildsystem: meson
     config-opts:
       - -Dbuildtype=release
-      - -Dgtk=enabled
-      - -Dqt=disabled
     run-tests: true
     sources:
       - type: dir
@@ -22,10 +20,8 @@ modules:
         skip:
           - build-dir
           - repo
+          # the build folders of tools/dev.sh
           - _build
-          # the build folders of tools/dev.sh and tools/screenshots.sh
-          - _build-qt
-          - _build-release
           - _build-sanitize
           # the site of tools/flatpak-release.sh
           - _site

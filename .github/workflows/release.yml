@@ -1,11 +1,11 @@
-# When a release is published on GitHub, builds the Flatpaks of the GTK
-# and the Qt application with their tests, and publishes on GitHub Pages
-# a Flatpak repository signed with the key of GPG of Sancar, with a
-# .flatpakref for each application, from which it is installed:
+# When a release is published on GitHub, builds the Flatpak of Sancar
+# with its tests, and publishes on GitHub Pages a Flatpak repository
+# signed with the key of GPG of Sancar, with a .flatpakref, from which it
+# is installed:
 #
 #   flatpak install --user https://sabriunal.github.io/sancar/io.github.sabriunal.Sancar.flatpakref
 #
-# Their bundles and .flatpakref files are added to the release too.
+# Its bundle and .flatpakref file are added to the release too.
 # tools/flatpak-release.sh does the work; the repository is made anew for
 # each release. It needs GitHub Pages published from GitHub Actions, and
 # the private key, armoured, in the secret FLATPAK_GPG_PRIVATE_KEY.
@@ -32,13 +32,13 @@ concurrency:
 # The actions are given by their commit, which a tag moved to another one
 # does not change; .github/dependabot.yml asks for their new versions.
 jobs:
-  # builds and tests the applications, without the key: what runs here is
-  # the image, the SDKs and the code of the release
+  # builds and tests the application, without the key: what runs here is
+  # the image, the SDK and the code of the release
   build:
-    name: Flatpaks
+    name: Flatpak
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
       # as in ci.yml: the runtimes are copied into a volume, not updated in
       # a layer of the image
@@ -49,11 +49,11 @@ jobs:
         with:
           ref: ${{ inputs.tag || github.event.release.tag_name }}
           persist-credentials: false
-      - name: Install the SDKs
+      - name: Install the SDK
         run: |
           flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install -y --noninteractive flathub \
-            org.gnome.Sdk//51 org.gnome.Platform//51 org.kde.Sdk//6.11 org.kde.Platform//6.11
+            org.kde.Sdk//6.11 org.kde.Platform//6.11
           # the bus of the builds needs an ID of the machine, which the
           # container has none of
           [ -s /etc/machine-id ] || tr -d - < /proc/sys/kernel/random/uuid > /etc/machine-id

@@ -1,0 +1,3 @@
+# Leaks the leak sanitizer finds in the libraries the tests use, which are
+# not Sancar's: what fontconfig keeps of its configuration.
+leak:libfontconfig.so

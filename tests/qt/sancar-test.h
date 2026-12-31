@@ -15,7 +15,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* What the tests of the Qt application share: its window, shown without
+/* What the tests of the application share: its window, shown without
  * a screen, and the keys to play on its board. */
 
 #pragma once

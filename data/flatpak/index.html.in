@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Sancar, a puzzle game in which molecules are built out of single atoms, for GNOME and for KDE.">
+<meta name="description" content="Sancar, a puzzle game in which molecules are built out of single atoms, for the Linux desktop and the browser.">
 <title>Sancar – a puzzle game about atoms and molecules</title>
 <script>
   // the language chosen here or in the game, which keep it together, or that
@@ -94,13 +94,11 @@
   .fact b { display: block; }
   .fact span { color: var(--muted); font-size: 0.95rem; }
 
-  /* the two applications */
+  /* the application */
   .app {
     display: grid; grid-template-columns: 1fr 1.35fr; gap: 3rem; align-items: center;
     padding: 5rem 0 0;
   }
-  .app.flip { grid-template-columns: 1.35fr 1fr; }
-  .app.flip .text { order: 2; }
   .eyebrow {
     display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
     color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.7rem;
@@ -134,8 +132,7 @@
   footer p { margin: 0.3rem 0; }
 
   @media (max-width: 54rem) {
-    .hero .wrap, .app, .app.flip { grid-template-columns: 1fr; }
-    .app.flip .text { order: 0; }
+    .hero .wrap, .app { grid-template-columns: 1fr; }
     .molecule { max-width: 16rem; }
     .facts { grid-template-columns: 1fr; }
     .app { padding-top: 3.5rem; gap: 1.75rem; }
@@ -162,8 +159,7 @@
       çarpana kadar kayar.</p>
       <div class="actions">
         <a class="button light" href="play/"><span lang="en">Play in the browser</span><span lang="tr">Tarayıcıda oyna</span></a>
-        <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install for GNOME</span><span lang="tr">GNOME için kur</span></a>
-        <a class="button ghost" href="io.github.sabriunal.Sancar-qt.flatpakref"><span lang="en">Install for KDE</span><span lang="tr">KDE için kur</span></a>
+        <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install on Linux</span><span lang="tr">Linux’a kur</span></a>
       </div>
       <p class="version"><span lang="en">Version @VERSION@ · @DATE@</span><span lang="tr">Sürüm @VERSION@ · @DATE_TR@</span> ·
       <a href="https://github.com/sabriunal/sancar/releases/tag/@VERSION@"><span lang="en">What’s new</span><span lang="tr">Yenilikler</span></a></p>
@@ -199,9 +195,9 @@
     <div class="fact">
       <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="8" fill="#3a6cb0"/><circle cx="23" cy="17" r="8" fill="#cf3d2b" opacity="0.9"/></svg>
       <div>
-        <b lang="en">One game, two desktops</b><b lang="tr">Tek oyun, iki masaüstü</b>
-        <span lang="en">The same levels, scores and saved game, for GNOME and for KDE.</span>
-        <span lang="tr">GNOME ve KDE için aynı seviyeler, skorlar ve kayıtlı oyun.</span>
+        <b lang="en">On the desktop and in the browser</b><b lang="tr">Masaüstünde ve tarayıcıda</b>
+        <span lang="en">The same levels, themes and points in both.</span>
+        <span lang="tr">İkisinde de aynı seviyeler, temalar ve puanlar.</span>
       </div>
     </div>
     <div class="fact">
@@ -222,54 +218,35 @@
     </div>
   </div>
 
-  <section class="app" id="gnome">
+  <section class="app">
     <div class="text">
-      <span class="eyebrow">GTK · LIBADWAITA</span>
-      <h2 lang="en">For GNOME</h2><h2 lang="tr">GNOME için</h2>
-      <p lang="en">Made with GTK and libadwaita, it fits the GNOME desktop, on a
-      computer as on a phone.</p>
-      <p lang="tr">GTK ve libadwaita ile yapıldı; bilgisayarda da telefonda da
-      GNOME masaüstüne uyar.</p>
+      <span class="eyebrow">QT · KIRIGAMI</span>
+      <h2 lang="en">For the Linux desktop</h2><h2 lang="tr">Linux masaüstü için</h2>
+      <p lang="en">Made with Qt Quick and Kirigami, it takes the colours and the style
+      of the KDE desktop, and is played on any other one too, on a computer as on
+      a phone.</p>
+      <p lang="tr">Qt Quick ve Kirigami ile yapıldı; KDE masaüstünün renklerini ve
+      görünümünü alır, öteki masaüstlerinde de, bilgisayarda da telefonda da
+      oynanır.</p>
       <a class="button solid" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
       <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar.flatpakref</code><button class="copy" type="button">Copy</button></div>
     </div>
     <figure class="shot">
       <picture>
-        <source srcset="images/gtk_desktop-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="images/gtk_desktop-light.png" width="1040" height="740"
-             alt="Sancar on GNOME, with a molecule of methanol being built on its board">
-      </picture>
-    </figure>
-  </section>
-
-  <section class="app flip" id="kde">
-    <div class="text">
-      <span class="eyebrow">QT · KIRIGAMI</span>
-      <h2 lang="en">For KDE</h2><h2 lang="tr">KDE için</h2>
-      <p lang="en">Made with Qt Quick and Kirigami, it takes the colours and the style
-      of the KDE desktop.</p>
-      <p lang="tr">Qt Quick ve Kirigami ile yapıldı; KDE masaüstünün renklerini ve
-      görünümünü alır.</p>
-      <a class="button solid" href="io.github.sabriunal.Sancar-qt.flatpakref"><span lang="en">Install</span><span lang="tr">Kur</span></a>
-      <div class="command"><code>flatpak install --user @URL@/io.github.sabriunal.Sancar-qt.flatpakref</code><button class="copy" type="button">Copy</button></div>
-    </div>
-    <figure class="shot">
-      <picture>
-        <source srcset="images/qt_desktop-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="images/qt_desktop-light.png" width="1130" height="858"
-             alt="Sancar on KDE, with a molecule of methanol being built on its board">
+        <source srcset="images/desktop-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="images/desktop-light.png" width="1130" height="858"
+             alt="Sancar, with a molecule of methanol being built on its board">
       </picture>
     </figure>
   </section>
 
   <section class="repo">
     <h2 lang="en">The repository</h2><h2 lang="tr">Depo</h2>
-    <p lang="en">Both applications can be installed side by side. The repository can
-    also be added alone, with <a href="sancar.flatpakrepo">sancar.flatpakrepo</a>,
-    and either installed from it:</p>
-    <p lang="tr">İki uygulama yan yana kurulabilir. Depo,
-    <a href="sancar.flatpakrepo">sancar.flatpakrepo</a> ile tek başına da
-    eklenebilir ve uygulamalar oradan kurulabilir:</p>
+    <p lang="en">The repository can also be added alone, with
+    <a href="sancar.flatpakrepo">sancar.flatpakrepo</a>, and Sancar installed
+    from it:</p>
+    <p lang="tr">Depo, <a href="sancar.flatpakrepo">sancar.flatpakrepo</a> ile tek
+    başına da eklenebilir ve Sancar oradan kurulabilir:</p>
     <div class="command"><code>flatpak remote-add --user --if-not-exists sancar @URL@/sancar.flatpakrepo</code><button class="copy" type="button">Copy</button></div>
   </section>
 </main>
@@ -286,13 +263,11 @@
   // the texts that are not in elements of their own, in Turkish
   const TURKISH = {
     "Sancar – a puzzle game about atoms and molecules": "Sancar – atomlar ve moleküller üzerine bir bulmaca oyunu",
-    "Sancar, a puzzle game in which molecules are built out of single atoms, for GNOME and for KDE.":
-      "Sancar, moleküllerin tek tek atomlardan kurulduğu bir bulmaca oyunu, GNOME ve KDE için.",
+    "Sancar, a puzzle game in which molecules are built out of single atoms, for the Linux desktop and the browser.":
+      "Sancar, moleküllerin tek tek atomlardan kurulduğu bir bulmaca oyunu, Linux masaüstü ve tarayıcı için.",
     "A molecule of methanol, built of its atoms": "Atomlarından kurulmuş bir metanol molekülü",
-    "Sancar on GNOME, with a molecule of methanol being built on its board":
-      "GNOME’da Sancar, tahtasında bir metanol molekülü kurulurken",
-    "Sancar on KDE, with a molecule of methanol being built on its board":
-      "KDE’de Sancar, tahtasında bir metanol molekülü kurulurken",
+    "Sancar, with a molecule of methanol being built on its board":
+      "Sancar, tahtasında bir metanol molekülü kurulurken",
     "Copy": "Kopyala", "Copied": "Kopyalandı", "Select it": "Elle seçin",
   };
   const translate = text => language === "tr" ? TURKISH[text] : text;

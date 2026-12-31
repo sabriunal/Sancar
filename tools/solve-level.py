@@ -12,9 +12,9 @@
 # from 0 in the order of their rows, then of their columns, as the game
 # counts them, and the directions are 0 up, 1 right, 2 down and 3 left.
 #
-# Usage: tools/solve-level.py [--qt-steps] data/level/water.atomix.xml.in
+# Usage: tools/solve-level.py [--steps] data/level/water.atomix.xml.in
 #        prints the moves as "ATOM,DIRECTION" separated by spaces, or
-#        with --qt-steps as steps of tools/screenshots/qt-steps.cpp
+#        with --steps as steps of tools/screenshots/steps.cpp
 
 import sys
 import xml.etree.ElementTree as ET
@@ -84,12 +84,12 @@ def solve(path):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    qt_steps = '--qt-steps' in args
-    files = [a for a in args if a != '--qt-steps']
+    as_steps = '--steps' in args
+    files = [a for a in args if a != '--steps']
     if len(files) != 1:
-        sys.exit('usage: tools/solve-level.py [--qt-steps] LEVEL')
+        sys.exit('usage: tools/solve-level.py [--steps] LEVEL')
     moves = solve(files[0])
-    if qt_steps:
+    if as_steps:
         print(';'.join('push:%d,%d' % m for m in moves))
     else:
         print(' '.join('%d,%d' % m for m in moves))

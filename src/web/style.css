@@ -117,7 +117,7 @@ kbd { font: .82rem ui-monospace, monospace; border: 1px solid var(--line); borde
 #toast.shown { opacity: 1; }
 /* a phone held upright: the statistics and the molecule over the board */
 /* On a phone the board comes first, with the molecule beside it, and the
-   statistics are in a panel over it, as in the applications. */
+   statistics are in a panel over it, as in the application. */
 @media (max-aspect-ratio: 1/1), (max-width: 44rem), (max-height: 36rem) {
   .running #show-stats { display: inline-grid; }
   main, .running main { display: flex; padding: .6rem; gap: .6rem; }

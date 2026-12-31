@@ -22,7 +22,7 @@
 
 G_BEGIN_DECLS
 
-/* The view of the game for the Qt application: an AtomixGameView that
+/* The view of the game for the application: an AtomixGameView that
  * hands each call to functions of the application, written in C++. Its
  * signals are emitted with g_signal_emit_by_name(). */
 

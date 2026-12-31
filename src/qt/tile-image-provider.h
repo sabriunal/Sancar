@@ -24,7 +24,7 @@
 
 class SancarGame;
 
-/* Draws the images of the themes for QML, as theme-gtk.c does for GTK:
+/* Draws the images of the themes for QML:
  * SVG images with Qt SVG, PNG ones as Qt reads them. The id of an
  * image is the name of a theme and the images to draw, one over the
  * other, separated by commas: "default/floor,wall-horizontal". */

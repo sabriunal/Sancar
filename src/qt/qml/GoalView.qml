@@ -1,8 +1,8 @@
 // Sancar -- a puzzle game about atoms and molecules.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// The molecule to build. As in the GTK application, it shrinks when its
-// place is too small for it, but does not grow.
+// The molecule to build. It shrinks when its place is too small for it, but
+// does not grow.
 
 import QtQuick
 import io.github.sabriunal.Sancar

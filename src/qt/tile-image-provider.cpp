@@ -23,7 +23,7 @@
 #include <QSvgRenderer>
 
 /* the size images are drawn at when none is asked for: four times that
- * of a tile, as for GTK, so that they stay sharp on a larger board */
+ * of a tile, so that they stay sharp on a larger board */
 static const int RENDER_SCALE = 4;
 
 TileImageProvider::TileImageProvider (SancarGame *game)

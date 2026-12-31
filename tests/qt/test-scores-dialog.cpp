@@ -15,9 +15,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* The best scores of the Qt application, as the GTK application's are
- * tested in tests/gtk/test-scores-dialog.c: shown when a game ends with
- * one of them, with the name of its player to give */
+/* The best scores of the application: shown when a game ends with one of
+ * them, with the name of its player to give */
 
 #include "config.h"
 

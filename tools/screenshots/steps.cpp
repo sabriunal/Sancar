@@ -2,9 +2,9 @@
  * Copyright (C) 2026 Sabri Ünal
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
- * Loaded with LD_PRELOAD into the Qt application, to drive its window
+ * Loaded with LD_PRELOAD into the application, to drive its window
  * from a list of steps, for tools/screenshots.sh and to look at a change
- * without a screen. The steps are in QSTEPS, separated by ";":
+ * without a screen. The steps are in STEPS, separated by ";":
  *
  *   size:WxH        resize the window
  *   set:NAME=VALUE  set a property of the game (style=dark,
@@ -69,7 +69,7 @@ static void next ()
 
   if (!win)
     {
-      fprintf (stderr, "qt-steps: no window\n");
+      fprintf (stderr, "steps: no window\n");
       QCoreApplication::exit (2);
       return;
     }
@@ -97,7 +97,7 @@ static void next ()
                                  Q_ARG (int, arg.section (',', 0, 0).toInt ()),
                                  Q_ARG (int, arg.section (',', 1, 1).toInt ()));
       if (result < 0)
-        fprintf (stderr, "qt-steps: push %s refused\n", qPrintable (arg));
+        fprintf (stderr, "steps: push %s refused\n", qPrintable (arg));
       delay = 600;
     }
   else if (command == "key")
@@ -121,7 +121,7 @@ static void next ()
   else if (command == "shot")
     {
       win->grabWindow ().save (arg);
-      fprintf (stderr, "qt-steps: %s\n", qPrintable (arg));
+      fprintf (stderr, "steps: %s\n", qPrintable (arg));
     }
   else if (command == "quit")
     {
@@ -129,14 +129,14 @@ static void next ()
       return;
     }
   else
-    fprintf (stderr, "qt-steps: unknown step %s\n", qPrintable (step));
+    fprintf (stderr, "steps: unknown step %s\n", qPrintable (step));
 
   QTimer::singleShot (delay, next);
 }
 
 static void start ()
 {
-  steps = qEnvironmentVariable ("QSTEPS").split (';', Qt::SkipEmptyParts);
+  steps = qEnvironmentVariable ("STEPS").split (';', Qt::SkipEmptyParts);
   QTimer::singleShot (1500, next);
 }
 

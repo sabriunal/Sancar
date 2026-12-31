@@ -15,8 +15,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* Sancar with Qt and Kirigami: the same game as the GTK application,
- * played with the same core, shown with QML. */
+/* Sancar with Qt and Kirigami: the core of the game, shown with QML. */
 
 #include "config.h"
 
@@ -35,26 +34,23 @@ static QString qs (const char *text)
   return QString::fromUtf8 (text);
 }
 
-/* the improvements made with Claude Code, as in the About dialog of the
- * GTK application */
+/* the improvements made with Claude Code */
 static const char *const improvements[] = {
   N_("Made with the Claude Opus 5.5 model"),
-  N_("Port to GTK 4 and libadwaita"),
-  N_("A second interface made with Qt and Kirigami"),
+  N_("An interface made with Qt and Kirigami"),
   N_("A layout for phones, with atoms pushed by a swipe"),
   N_("Light, dark and high contrast styles"),
   N_("Sharp SVG tiles, and a board that grows with the window"),
   N_("Practice of any level"),
   N_("Saved games that can be continued"),
   N_("Statistics in a side panel"),
-  N_("A new icon and logo"),
+  N_("A new icon"),
 };
 
-/* what the About page tells, as the About dialog of the GTK application:
- * where the game comes from, and that it has another interface */
+/* what the About page tells: where the game comes from, and what was made */
 static QString aboutText ()
 {
-  QString text = qs (_("Sancar is a fork of GNOME Atomix. This is its interface made with Qt and Kirigami; it can be played with an interface made with GTK 4 and libadwaita as well. It is not an official GNOME application."))
+  QString text = qs (_("Sancar is a fork of GNOME Atomix, with an interface made with Qt and Kirigami. It is not an official GNOME application."))
                  + QStringLiteral ("\n\n")
                  + qs (_("Named in honor of Aziz Sancar, who shared the 2015 Nobel Prize in Chemistry for his studies of DNA repair."))
                  + QStringLiteral ("\n\n")
@@ -69,7 +65,7 @@ static QString aboutText ()
 
 static KAboutData aboutData ()
 {
-  KAboutData about (QStringLiteral ("sancar-qt"), qs (_("Sancar")), QStringLiteral (VERSION),
+  KAboutData about (QStringLiteral ("sancar"), qs (_("Sancar")), QStringLiteral (VERSION),
                     qs (_("Slide atoms into place to build molecules")),
                     KAboutLicense::GPL_V2,
                     QStringLiteral ("© 1999–2005 Jens Finke, Guilherme de S. Pastore\n"
@@ -80,10 +76,10 @@ static KAboutData aboutData ()
   QString translators = qs (_("translator-credits"));
 
   about.setLicense (KAboutLicense::GPL_V2, KAboutLicense::OrLaterVersions);
-  about.setDesktopFileName (QStringLiteral (QT_APP_ID));
-  about.setProgramLogo (QIcon::fromTheme (QStringLiteral (QT_APP_ID)));
+  about.setDesktopFileName (QStringLiteral (APP_ID));
+  about.setProgramLogo (QIcon::fromTheme (QStringLiteral (APP_ID)));
 
-  /* Translators: what a person did, in the About page of the Qt
+  /* Translators: what a person did, in the About page of the
    * application */
   about.addAuthor (QStringLiteral ("Sabri Ünal"), qs (_("Maintainer")));
   about.addAuthor (QStringLiteral ("Guilherme de S. Pastore"), qs (_("GNOME Atomix")),
@@ -92,15 +88,15 @@ static KAboutData aboutData ()
                    QStringLiteral ("jens@triq.net"));
   about.addAuthor (QStringLiteral ("Robert Roth"), qs (_("GNOME Atomix")),
                    QStringLiteral ("robert.roth.off@gmail.com"));
-  /* Translators: what a person did, in the About page of the Qt
+  /* Translators: what a person did, in the About page of the
    * application */
   about.addCredit (QStringLiteral ("Jakub Steiner"), qs (_("Artwork")),
                    QStringLiteral ("jimmac@ximian.com"));
-  /* Translators: what a person did, in the About page of the Qt
+  /* Translators: what a person did, in the About page of the
    * application */
-  about.addCredit (QStringLiteral ("Sabri Ünal"), qs (_("Port to GTK 4 and to Qt and Kirigami")));
+  about.addCredit (QStringLiteral ("Sabri Ünal"), qs (_("Port to Qt and Kirigami")));
   about.addCredit (QStringLiteral ("Claude Code (Claude Opus 5.5)"),
-                   qs (_("Port to GTK 4 and to Qt and Kirigami")), QString (),
+                   qs (_("Port to Qt and Kirigami")), QString (),
                    QStringLiteral ("https://claude.com/claude-code"));
   if (translators != QLatin1String ("translator-credits"))
     about.setTranslator (translators, QString ());
@@ -129,7 +125,7 @@ int main (int argc, char *argv[])
   QApplication app (argc, argv);
   sancarSetUpApplication ();
   KAboutData::setApplicationData (aboutData ());
-  app.setWindowIcon (QIcon::fromTheme (QStringLiteral (QT_APP_ID)));
+  app.setWindowIcon (QIcon::fromTheme (QStringLiteral (APP_ID)));
 
   SancarGame game;
   QQmlApplicationEngine engine;

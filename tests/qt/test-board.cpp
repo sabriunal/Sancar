@@ -15,8 +15,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* The board of the Qt application, played with the keys in its window,
- * as the GTK application's is in tests/gtk/test-board.c */
+/* The board of the application, played with the keys in its window */
 
 #include "config.h"
 

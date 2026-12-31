@@ -32,8 +32,7 @@ library_sources = [
     'undo.h',
 ]
 
-# the core of the game needs no user interface: it is built without GTK,
-# so that it can be used by another one
+# the core of the game needs no user interface: it is built without Qt
 core_dependencies = [
     glib_dep,
     dependency('gobject-2.0'),
@@ -41,7 +40,7 @@ core_dependencies = [
     libm_dep,
 ]
 
-# where the headers of the core are, for the applications and the tests
+# where the headers of the core are, for the application and the tests
 core_inc = include_directories('.')
 
 atomix_lib = static_library('atomix', library_sources,

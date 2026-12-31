@@ -1,5 +1,4 @@
-# Builds the Flatpaks of the GTK and the Qt application and runs the
-# tests on every push and pull request.
+# Builds the Flatpak and runs the tests on every push and pull request.
 name: CI
 
 on:
@@ -17,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       # the image follows the runtime-version of the manifest
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
       # The runtimes come in a layer of the image. Updating one renames its
       # directory, which Docker's overlay refuses on some hosts ("Invalid
@@ -37,29 +36,6 @@ jobs:
           cache-key: flatpak-builder-${{ github.sha }}
           run-tests: true
 
-  # the Qt application, in the KDE SDK, with the tests of the core and the
-  # validation of its desktop file and metainfo
-  flatpak-qt:
-    name: Flatpak (Qt)
-    runs-on: ubuntu-latest
-    container:
-      # the image follows the runtime-version of the Qt manifest
-      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
-      options: --privileged
-      # as for the GTK application: the runtimes are copied into a volume
-      volumes:
-        - /var/lib/flatpak
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
-        with:
-          manifest-path: io.github.sabriunal.Sancar-qt.yaml
-          bundle: sancar-qt.flatpak
-          cache-key: flatpak-builder-qt-${{ github.sha }}
-          run-tests: true
-
   # the game in the browser, played in the Firefox of the runner
   web:
     name: Browser
@@ -76,7 +52,7 @@ jobs:
     name: Tests with sanitizers
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.11
       options: --privileged
       volumes:
         - /var/lib/flatpak
@@ -87,12 +63,12 @@ jobs:
       - name: Install the SDK
         run: |
           flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install -y --noninteractive flathub org.gnome.Sdk//51
+          flatpak install -y --noninteractive flathub org.kde.Sdk//6.11
       - name: Build and test
         run: |
           # --devel lets the leak sanitizer trace the tests; the tests use
           # local files only, without the GVfs daemon. The checkout belongs
           # to the user of the runner, not to root, who has none of its
           # rights in the sandbox: the build directory is in /tmp.
-          flatpak run --devel --env=GIO_USE_VFS=local --filesystem="$PWD" --command=sh org.gnome.Sdk//51 -c \
+          flatpak run --devel --env=GIO_USE_VFS=local --filesystem="$PWD" --command=sh org.kde.Sdk//6.11 -c \
             "meson setup /tmp/_build -Db_sanitize=address,undefined -Db_lundef=false && meson test -C /tmp/_build --print-errorlogs"

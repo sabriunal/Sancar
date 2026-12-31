@@ -5,7 +5,7 @@
 #
 # Checks that what a release changes agrees, as AGENTS.md tells it: the
 # version in meson.build is the last one of NEWS, and the last release of
-# the metainfo of both applications, with the same date; every release of
+# the metainfo, with the same date; every release of
 # the metainfo is in NEWS, with its date, the newest first; and the
 # Turkish translation is whole, without a fuzzy message.
 #
@@ -80,24 +80,22 @@ def main():
         error('NEWS: the last release is %s, but meson.build tells %s' % (news[0][0], version))
     news_dates = dict(news)
 
-    for name in ['io.github.sabriunal.Sancar.metainfo.xml.in',
-                 'io.github.sabriunal.Sancar-qt.metainfo.xml.in']:
-        releases = metainfo_releases(os.path.join(source, 'data', name))
-        if not releases:
-            error('%s: no release' % name)
-            continue
-        if releases[0][0] != version:
-            error('%s: the last release is %s, but meson.build tells %s'
-                  % (name, releases[0][0], version))
-        for (newer, _), (older, _) in zip(releases, releases[1:]):
-            if version_key(newer) <= version_key(older):
-                error('%s: the release %s is before %s, not after it' % (name, newer, older))
-        for release, date in releases:
-            if release not in news_dates:
-                error('%s: the release %s is not in NEWS' % (name, release))
-            elif news_dates[release] != date:
-                error('%s: the release %s is of %s, but of %s in NEWS'
-                      % (name, release, date, news_dates[release]))
+    name = 'io.github.sabriunal.Sancar.metainfo.xml.in'
+    releases = metainfo_releases(os.path.join(source, 'data', name))
+    if not releases:
+        error('%s: no release' % name)
+    elif releases[0][0] != version:
+        error('%s: the last release is %s, but meson.build tells %s'
+              % (name, releases[0][0], version))
+    for (newer, _), (older, _) in zip(releases, releases[1:]):
+        if version_key(newer) <= version_key(older):
+            error('%s: the release %s is before %s, not after it' % (name, newer, older))
+    for release, date in releases:
+        if release not in news_dates:
+            error('%s: the release %s is not in NEWS' % (name, release))
+        elif news_dates[release] != date:
+            error('%s: the release %s is of %s, but of %s in NEWS'
+                  % (name, release, date, news_dates[release]))
 
     for message in untranslated(os.path.join(source, 'po', 'tr.po')):
         error('po/tr.po: not translated, or fuzzy: "%s"' % message)

@@ -1,8 +1,7 @@
 // Sancar -- a puzzle game about atoms and molecules.
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-// The statistics of the game played, as in the sidebar of the GTK
-// application: a heading, and a card with the level, the molecule, its
+// The statistics of the game played: a heading, and a card with the level, the molecule, its
 // formula, the score and the clock.
 
 import QtQuick

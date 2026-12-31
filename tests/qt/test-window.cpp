@@ -15,10 +15,9 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* The window of the Qt application and its shortcuts: the statistics on
+/* The window of the application and its shortcuts: the statistics on
  * a narrow window, the main menu, the level list, the keyboard
- * shortcuts and closing the window, as tests/gtk/test-window.c tests
- * those of the GTK application */
+ * shortcuts and closing the window */
 
 #include "config.h"
 
@@ -134,7 +133,7 @@ private Q_SLOTS:
     QVERIFY (!panel->property ("visible").toBool ());
   }
 
-  /* F10 opens the main menu, as in the GTK application, and Escape
+  /* F10 opens the main menu, and Escape
    * closes it */
   void mainMenu ()
   {

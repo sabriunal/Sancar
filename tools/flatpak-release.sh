@@ -3,9 +3,9 @@
 # Copyright (C) 2026 Sabri Ünal
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Builds the Flatpaks of both applications for a release, and makes the
-# site from which they are installed: a Flatpak repository signed with a
-# key of GPG, a .flatpakref for each application, which installs it
+# Builds the Flatpak of Sancar for a release, and makes the
+# site from which it is installed: a Flatpak repository signed with a
+# key of GPG, a .flatpakref, which installs the application
 # from there and its runtime from Flathub, a .flatpakrepo, which adds
 # the repository, and a page that tells how. The release workflow of
 # GitHub (.github/workflows/release.yml) runs it, and publishes the site
@@ -15,7 +15,7 @@
 #        tools/flatpak-release.sh site KEY-ID [URL]
 #        tools/flatpak-release.sh all KEY-ID [URL]
 #
-#   build   builds the applications into repo/, without the key
+#   build   builds the application into repo/, without the key
 #   site    signs what is in repo/, and makes the site of it: the release
 #           workflow does it in a job of its own, so that nothing that is
 #           built or run for a build is near the key
@@ -26,8 +26,8 @@
 #           Pages); a file:// URL lets it be tried here
 #
 # It writes the repository to repo/, the site to _site/ and a bundle of
-# each application to _site/bundles/. The builds are in build-dir/, with
-# the tests of the manifests. FLATPAK_BUILDER is the command of
+# the application to _site/bundles/. The build is in build-dir/, with the
+# tests of the manifest. FLATPAK_BUILDER is the command of
 # flatpak-builder, "flatpak run org.flatpak.Builder" by default, and
 # BUILDER_ARGS are given to it, as --install-deps-from=flathub.
 
@@ -48,7 +48,7 @@ case "$command" in
   *) usage ;;
 esac
 
-APPS="io.github.sabriunal.Sancar io.github.sabriunal.Sancar-qt"
+APP=io.github.sabriunal.Sancar
 BRANCH=stable
 FLATHUB=https://dl.flathub.org/repo/flathub.flatpakrepo
 builder=${FLATPAK_BUILDER:-flatpak run org.flatpak.Builder}
@@ -59,16 +59,14 @@ cd "$top"
 
 if [ "$command" != site ]; then
   rm -rf repo
-  for app in $APPS; do
-    # shellcheck disable=SC2086
-    $builder $BUILDER_ARGS --default-branch=$BRANCH --force-clean --repo=repo build-dir "$app.yaml"
-  done
+  # shellcheck disable=SC2086
+  $builder $BUILDER_ARGS --default-branch=$BRANCH --force-clean --repo=repo build-dir "$APP.yaml"
 fi
 [ "$command" != build ] || exit 0
 rm -rf _site
 
 # The commits are signed here, not by flatpak-builder, so that the key is
-# used outside of its sandbox: those of the applications, and of their
+# used outside of its sandbox: those of the application, and of its
 # translations and debugging symbols, which are runtimes.
 for ref in $(cd repo/refs/heads && find app runtime -type f); do
   kind=$(echo "$ref" | cut -d/ -f1)
@@ -102,10 +100,9 @@ mkdir -p _site/bundles _site/images
 # the game in the browser
 tools/build-web.py _site/play
 cp -a repo _site/repo
-# the icon and a screenshot of each application, for the page
+# the icon and the screenshots, for the page
 cp data/icons/io.github.sabriunal.Sancar.svg \
-   data/screenshots/gtk_desktop-light.png data/screenshots/gtk_desktop-dark.png \
-   data/screenshots/qt_desktop-light.png data/screenshots/qt_desktop-dark.png _site/images/
+   data/screenshots/desktop-light.png data/screenshots/desktop-dark.png _site/images/
 gpg_key=$(gpg ${GNUPGHOME:+--homedir "$GNUPGHOME"} --export "$key" | base64 -w0)
 # the version and its date, from the first line of NEWS: "1.2.5 - December 19, 2026"
 version=$(sed -n '1s/ - .*//p' NEWS)
@@ -123,9 +120,7 @@ for template in data/flatpak/*.in; do
       -e "s|@DATE_TR@|$date_tr|g" \
       -e "s|@GPGKEY@|$gpg_key|g" "$template" > "_site/$name"
 done
-for app in $APPS; do
-  flatpak build-bundle $homedir --gpg-sign="$key" --runtime-repo=$FLATHUB \
-    repo "_site/bundles/$app.flatpak" "$app" $BRANCH
-done
+flatpak build-bundle $homedir --gpg-sign="$key" --runtime-repo=$FLATHUB \
+  repo "_site/bundles/$APP.flatpak" "$APP" $BRANCH
 
 ls _site _site/bundles

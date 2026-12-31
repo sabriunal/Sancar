@@ -1,4 +1,4 @@
-# the tests of the core of the game, built without GTK, as it is
+# the tests of the core of the game, built without Qt, as it is
 core_tests = {
   'playfield': [],
   'undo': [],
@@ -32,7 +32,7 @@ foreach name, extra_sources : core_tests
   )
 endforeach
 
-# the settings schema, which both applications read
+# the settings schema
 glib_compile_schemas = find_program('glib-compile-schemas', required: false)
 if glib_compile_schemas.found()
   test('validate-schema',

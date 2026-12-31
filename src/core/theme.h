@@ -35,8 +35,8 @@ G_DECLARE_FINAL_TYPE (Theme, theme, ATOMIX, THEME, GObject)
  * ThemeManager to get a Theme object.
  *
  * A theme tells which image files make the tiles, and with which
- * opacity; it does not draw them. Each user interface draws them in its
- * own way: the GTK one with theme-gtk.h. */
+ * opacity; it does not draw them. The application draws them, with
+ * src/qt/tile-image-provider.cpp. */
 
 /* the images of a tile, in the order they are drawn: its underlays, its
  * own image and its overlays; an array of GQuark, the ids of the images */

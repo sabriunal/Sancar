@@ -26,8 +26,8 @@
 #include <QPalette>
 #include <QStyleHints>
 
-/* how long an atom takes to slide, as on the GTK board: a fixed part
- * plus a part for each tile it passes */
+/* how long an atom takes to slide: a fixed part plus a part
+ * for each tile it passes */
 static const int SLIDE_BASE_TIME = 80;          /* milliseconds */
 static const int SLIDE_TIME_PER_TILE = 22;      /* milliseconds */
 static const int SLIDE_MAX_TIME = 400;          /* milliseconds */
@@ -557,7 +557,7 @@ QString SancarGame::idleText () const
   return QString ();
 }
 
-/* as the level list of the GTK application tells it */
+/* what the level list tells over the levels */
 QString SancarGame::levelsDescription () const
 {
   guint nLevels = level_manager_get_n_levels (m_lm);

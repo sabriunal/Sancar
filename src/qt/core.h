@@ -15,8 +15,8 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  */
 
-/* The core of the game, written in C, for the C++ of the Qt application.
- * GLib comes first: its headers know C++ themselves. The Qt application
+/* The core of the game, written in C, for the C++ of the application.
+ * GLib comes first: its headers know C++ themselves. The application
  * is built with QT_NO_KEYWORDS, as GIO names fields "signals". */
 
 #pragma once

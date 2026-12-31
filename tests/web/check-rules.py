@@ -7,7 +7,7 @@
 # browser: checks that both do the same on every level, with the levels as
 # each of them reads them.
 #
-# Usage: check-rules.py SOURCES PRINT-RULES GJS
+# Usage: check-rules.py SOURCES PRINT-RULES RUN-MODULE
 
 import subprocess
 import sys
@@ -15,7 +15,7 @@ import tempfile
 from itertools import zip_longest
 from pathlib import Path
 
-sources, program, gjs = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+sources, program, run_module = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 
 
 def run(*command):
@@ -26,7 +26,7 @@ with tempfile.NamedTemporaryFile('w', suffix='.json') as levels:
     levels.write(run(sys.executable, '-B', str(sources / 'tools/build-web.py'), '--levels'))
     levels.flush()
     core = run(program).splitlines()
-    web = run(gjs, '-m', str(sources / 'tests/web/print-rules.js'), levels.name).splitlines()
+    web = run(run_module, str(sources / 'tests/web/print-rules.js'), levels.name).splitlines()
 
 level = None
 for number, (expected, found) in enumerate(zip_longest(core, web), 1):

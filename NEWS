@@ -1,3 +1,22 @@
+Unreleased
+==========
+
+Changes
+- Sancar has one application, made with Qt and Kirigami: the one that was
+  called sancar-qt (io.github.sabriunal.Sancar-qt) is now sancar
+  (io.github.sabriunal.Sancar), and takes the place of the one made with
+  GTK 4 and libadwaita, which is removed, since GNOME Atomix itself uses
+  GTK 4 now
+- Whoever has io.github.sabriunal.Sancar gets the new interface with the
+  next update, and keeps the scores and the saved game.
+  io.github.sabriunal.Sancar-qt is no longer updated:
+  io.github.sabriunal.Sancar is installed in its place
+
+Under the hood
+- The Meson options gtk and qt are removed, and only the KDE SDK is needed
+- The rules of the game in the browser are compared with those of the core
+  with the JavaScript engine of Qt, instead of gjs
+
 1.3.2 - December 22, 2026
 =========================
 
