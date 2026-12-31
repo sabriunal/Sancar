@@ -3,6 +3,6 @@ Title=Sancar
 Comment=Sancar, a puzzle game about atoms and molecules
 Url=@URL@/repo/
 Homepage=@URL@/
-Icon=https://raw.githubusercontent.com/sabriunal/sancar/master/data/icons/io.github.sabriunal.Sancar.svg
+Icon=https://raw.githubusercontent.com/sabriunal/Sancar/master/data/icons/io.github.sabriunal.Sancar.svg
 DefaultBranch=@BRANCH@
 GPGKey=@GPGKEY@

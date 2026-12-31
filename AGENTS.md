@@ -11,8 +11,9 @@ themes and the scores.
 
 It can be played in the browser too, with a page written in HTML and
 JavaScript, in `src/web/`, which is published with each release at
-<https://sabriunal.github.io/sancar/play/>. It has the same levels, themes
-and translations, but not the core: its rules are written again.
+<https://sabriunal.github.io/Sancar/play/>. It has the same levels, themes
+and translations, but not the core: its rules are written again. The path
+of that address is case-sensitive.
 
 Up to 1.3.2 there were two applications: this one was called `sancar-qt`
 (`io.github.sabriunal.Sancar-qt`), and `sancar` was one made with GTK 4 and

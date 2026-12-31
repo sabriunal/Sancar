@@ -3,7 +3,7 @@
 # signed with the key of GPG of Sancar, with a .flatpakref, from which it
 # is installed:
 #
-#   flatpak install --user https://sabriunal.github.io/sancar/io.github.sabriunal.Sancar.flatpakref
+#   flatpak install --user https://sabriunal.github.io/Sancar/io.github.sabriunal.Sancar.flatpakref
 #
 # Its bundle and .flatpakref file are added to the release too.
 # tools/flatpak-release.sh does the work; the repository is made anew for

@@ -162,7 +162,7 @@
         <a class="button ghost" href="io.github.sabriunal.Sancar.flatpakref"><span lang="en">Install on Linux</span><span lang="tr">Linux’a kur</span></a>
       </div>
       <p class="version"><span lang="en">Version @VERSION@ · @DATE@</span><span lang="tr">Sürüm @VERSION@ · @DATE_TR@</span> ·
-      <a href="https://github.com/sabriunal/sancar/releases/tag/@VERSION@"><span lang="en">What’s new</span><span lang="tr">Yenilikler</span></a></p>
+      <a href="https://github.com/sabriunal/Sancar/releases/tag/@VERSION@"><span lang="en">What’s new</span><span lang="tr">Yenilikler</span></a></p>
     </div>
     <!-- methanol, the molecule of the screenshots -->
     <svg class="molecule" viewBox="0 0 400 300" role="img" aria-label="A molecule of methanol, built of its atoms">
@@ -256,7 +256,7 @@
   Chemistry for his studies of DNA repair.</p>
   <p lang="tr">Adını, DNA onarımı üzerine çalışmalarıyla 2015 Nobel Kimya
   Ödülü’nü paylaşan Aziz Sancar’ın onuruna almıştır.</p>
-  <p><a href="https://github.com/sabriunal/sancar"><span lang="en">The sources and the releases on GitHub</span><span lang="tr">GitHub’da kaynak kodu ve sürümler</span></a> · GPL-2.0-or-later</p>
+  <p><a href="https://github.com/sabriunal/Sancar"><span lang="en">The sources and the releases on GitHub</span><span lang="tr">GitHub’da kaynak kodu ve sürümler</span></a> · GPL-2.0-or-later</p>
 </footer>
 
 <script>

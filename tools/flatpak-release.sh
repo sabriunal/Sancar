@@ -41,7 +41,7 @@ usage ()
 
 command=$1
 key=$2
-url=${3:-https://sabriunal.github.io/sancar}
+url=${3:-https://sabriunal.github.io/Sancar}
 case "$command" in
   build) ;;
   site|all) [ -n "$key" ] || usage ;;

@@ -19,8 +19,10 @@ Changes
 - The keyboard shortcuts and About have a window of their own
 - The main menu has a button of its own, and the style of the window,
   that of the system, light or dark, is chosen at its top
-- Whoever has io.github.sabriunal.Sancar gets the new interface with the
-  next update, and keeps the scores and the saved game.
+- The page and the Flatpak repository of Sancar are at
+  https://sabriunal.github.io/Sancar/ now, with a capital S. An application
+  installed before gets no updates from the old address: install it again
+  from that page, which keeps the scores and the saved game.
   io.github.sabriunal.Sancar-qt is no longer updated:
   io.github.sabriunal.Sancar is installed in its place
 
@@ -46,7 +48,7 @@ Under the hood
 =========================
 
 New features
-- The page of Sancar, https://sabriunal.github.io/sancar/, is in Turkish
+- The page of Sancar, https://sabriunal.github.io/Sancar/, is in Turkish
   too, with a button that changes its language
 - The language of the game in the browser is changed with a button in its
   header, instead of in its menu. The page and the game have the same
@@ -61,7 +63,7 @@ Under the hood
 
 New features
 - Sancar can be played in the browser, at
-  https://sabriunal.github.io/sancar/play/, on a computer or on a phone:
+  https://sabriunal.github.io/Sancar/play/, on a computer or on a phone:
   with the same levels, themes and points, in English and in Turkish,
   with the mouse, by touch or with the keys. The best scores, the best
   times and the game in progress are kept in the browser, and the page
@@ -78,7 +80,7 @@ Under the hood
 =========================
 
 Under the hood
-- The page of Sancar, https://sabriunal.github.io/sancar/, tells its
+- The page of Sancar, https://sabriunal.github.io/Sancar/, tells its
   version, with its date and a link to what is new in it
 - That page is the homepage of both applications, in their metainfo and
   their About dialogs, and that of the Flatpak repository

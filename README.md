@@ -24,7 +24,7 @@ separately from the upstream repository.
 
 ## Playing in the browser
 
-Sancar can be played at <https://sabriunal.github.io/sancar/play/>, on a
+Sancar can be played at <https://sabriunal.github.io/Sancar/play/>, on a
 computer or on a phone, without installing anything. Its scores and its
 saved game are kept in the browser.
 
@@ -34,7 +34,7 @@ Each release is published in a Flatpak repository of its own, from which
 Sancar is installed, with its runtime from Flathub:
 
 ```
-flatpak install --user https://sabriunal.github.io/sancar/io.github.sabriunal.Sancar.flatpakref
+flatpak install --user https://sabriunal.github.io/Sancar/io.github.sabriunal.Sancar.flatpakref
 ```
 
 It is updated with `flatpak update`. Its bundle is among the files of each

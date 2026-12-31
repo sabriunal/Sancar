@@ -5,7 +5,7 @@ are not corrected.
 
 Please tell of a security problem privately, not in a public issue: with
 *Report a vulnerability* on the
-[Security page](https://github.com/sabriunal/sancar/security) of Sancar
+[Security page](https://github.com/sabriunal/Sancar/security) of Sancar
 on GitHub. Tell there the version of Sancar, and add the file
 of the level or the theme that shows it, if there is one.
 
