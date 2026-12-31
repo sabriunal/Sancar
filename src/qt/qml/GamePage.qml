@@ -33,9 +33,8 @@ Kirigami.Page {
         return text.replace("_", "&")
     }
 
-    // the actions in the order of the main menu;
-    // those of the moves are buttons of the tool bar too. They are
-    // disabled, not hidden, while no game is played. There are no
+    // the actions in the order of the main menu; those of the moves are
+    // buttons of the tool bar too. They are disabled, not hidden, while no game is played. There are no
     // separators: the menu does not show them, and the tool bar would
     // show one between its buttons.
     actions: [
@@ -175,6 +174,22 @@ Kirigami.Page {
         }
     ]
 
+    // the main menu has the icon of a menu, not the three dots Kirigami
+    // gives to the overflow button of a tool bar
+    readonly property string menuIcon: "application-menu"
+
+    onGlobalToolBarItemChanged: setMenuIcon(globalToolBarItem)
+
+    function setMenuIcon(item) {
+        if (!item)
+            return
+        if (item.overflowIconName !== undefined)
+            item.overflowIconName = menuIcon
+        else
+            for (let i = 0; i < item.children.length; i++)
+                setMenuIcon(item.children[i])
+    }
+
     Controls.ActionGroup {
         id: styleGroup
     }
@@ -204,8 +219,8 @@ Kirigami.Page {
         sequence: "Ctrl+W"
         onActivated: applicationWindow().close()
     }
-    // F10 opens the main menu: that of the
-    // overflow button of the tool bar, which Kirigami makes
+    // F10 opens the main menu: that of the overflow button of the tool
+    // bar, which Kirigami makes
     Shortcut {
         sequence: "F10"
         onActivated: {
@@ -219,7 +234,7 @@ Kirigami.Page {
 
     function findMenuButton(item) {
         if (item.visible && item.menuActions !== undefined && item.menuActions.length > 0
-                && item.action && item.action.icon.name === "overflow-menu")
+                && item.action && item.action.icon.name === menuIcon)
             return item
         for (let i = 0; i < item.children.length; i++) {
             const found = findMenuButton(item.children[i])

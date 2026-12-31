@@ -52,8 +52,12 @@ take_shot ()
   # The application runs in the SDK, without the document portal: that
   # of this session of D-Bus would take the place of the one of the
   # desktop, and its folder would be gone when it ends.
+  # It is not installed there, so it is given its icon, which it gives to
+  # KWin for the title bar.
   flatpak run --no-documents-portal --devel --filesystem="$top" --socket=wayland \
     --command=sh $KDE_SDK -c "cd '$top' && data=\$(mktemp -d) && config=\$(mktemp -d) && \
+      mkdir -p \$data/icons/hicolor/scalable/apps && \
+      cp data/icons/io.github.sabriunal.Sancar.svg \$data/icons/hicolor/scalable/apps/ && \
       XDG_DATA_HOME=\$data XDG_CONFIG_HOME=\$config GSETTINGS_BACKEND=keyfile \
       GSETTINGS_SCHEMA_DIR=_build/schemas QT_QPA_PLATFORM=wayland LANGUAGE=en LANG=en_US.UTF-8 \
       STEPS='$steps' LD_PRELOAD='$top/_build/steps.so' timeout 40 _build/src/qt/sancar" \

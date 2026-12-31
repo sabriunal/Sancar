@@ -7,6 +7,7 @@ Changes
   (io.github.sabriunal.Sancar), and takes the place of the one made with
   GTK 4 and libadwaita, which is removed, since GNOME Atomix itself uses
   GTK 4 now
+- The button of the main menu has the icon of a menu, instead of three dots
 - Whoever has io.github.sabriunal.Sancar gets the new interface with the
   next update, and keeps the scores and the saved game.
   io.github.sabriunal.Sancar-qt is no longer updated:

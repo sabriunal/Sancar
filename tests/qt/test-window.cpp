@@ -23,6 +23,8 @@
 
 #include "sancar-test.h"
 
+#include <QQmlProperty>
+
 class WindowTest : public QObject
 {
   Q_OBJECT
@@ -133,14 +135,17 @@ private Q_SLOTS:
     QVERIFY (!panel->property ("visible").toBool ());
   }
 
-  /* F10 opens the main menu, and Escape
-   * closes it */
+  /* F10 opens the main menu, whose button has the icon of a menu, and
+   * Escape closes it */
   void mainMenu ()
   {
     QVERIFY (openMenuButton () == nullptr);
 
     w.key (Qt::Key_F10);
     QTRY_VERIFY (openMenuButton () != nullptr);
+
+    QCOMPARE (QQmlProperty::read (openMenuButton (), "action.icon.name").toString (),
+              QStringLiteral ("application-menu"));
 
     QObject *menu = openMenuButton ()->property ("menu").value<QObject *> ();
     w.key (Qt::Key_Escape);
